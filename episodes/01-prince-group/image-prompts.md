@@ -1,5 +1,7 @@
 # Episode 01 — ChatGPT image prompts
 
+> **Superseded:** this file is for the old flat-silhouette style. For the 3D mannequin look, use `prompts-higgsfield.md`.
+
 ## How to use this
 
 1. **Paste the STYLE BLOCK first in every new ChatGPT chat**, then one layer prompt at a time. Keep one chat per scene set so it stays consistent.
