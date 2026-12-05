@@ -1,202 +1,215 @@
 # Episode 01 — "The $15 Billion Scam Empire" (working title)
 
-Narration script, about 1,900 words. Read at a slow documentary pace (125–130 words per minute) with pauses, title and chapter cards, it runs about **15–16 minutes**. A faster 145 wpm read would come in near 14 minutes.
+Narration script, v2. Rewritten with the storytelling methods in `docs/fern-style-guide.md`: present tense, a real opening,
+real people as anchors, small cliffhangers, sources stated openly and a quiet ending.
 
 - `[S##]` = beat number; matches `shotlist.md`.
-- `(pause)` = a 1–2 second beat for music or sound design.
-- Text in *italics inside quotes* is an on-screen chat message: show it, don't read it aloud unless marked **(read)**.
-- Every fact is sourced in `research.md`. Don't add claims without adding a source there.
+- `(beat)` = a short music beat; keep pauses short.
+- Text in *italics inside quotes* goes on screen as well as being read.
+- Every fact is sourced in `research.md`. Don't add claims without adding a source there. ⚠ = check before recording.
 
 ---
 
-## COLD OPEN  ~0:00
+## COLD OPEN
 
-[S01] It starts with a text from a number you don't recognize.
+[S01] It's the last week of December 2020. LuBian is one of the biggest bitcoin mining pools in the world. Earlier that year, it controlled almost six percent of the entire bitcoin network's computing power.
 
-[S02] *"Hi Sarah! Are we still on for golf Saturday?"* **(read)**
+[S02] Then, in a matter of hours, almost all of its bitcoin is gone. Around 127,000 coins. At the time, roughly three and a half billion dollars.
 
-You're not Sarah. You don't play golf. You reply, just to be polite.
+[S03] LuBian never announces the theft. Instead, it does something strange. More than fifteen hundred times, it sends tiny payments to the thief's addresses. Each one carries a message, asking for the money back.
 
-*"Sorry, wrong number."*
+[S04] Nobody answers. And the stolen coins don't move. Not for months. Not for years. (beat)
 
-[S03] *"Oh no, so sorry! Your profile picture is lovely, by the way. I'm Mia."*
+[S05] Almost five years later, they finally turn up, in the last place anyone would expect: the custody of the United States government.
 
-And just like that, a conversation begins. (pause)
+[S06] By then, they're worth around fifteen billion dollars. And U.S. prosecutors say the coins belong to a 38-year-old tycoon who has been treated like royalty in Cambodia.
 
-[S04] What you can't see is the other end of that phone. It might be a room in Cambodia with hundreds of desks. Walls topped with razor wire. And a person typing to you who isn't allowed to leave.
+[S07] They accuse him of building his fortune on an empire of walled compounds, filled with people forced to scam strangers around the world. He denies it all.
 
-[S05] On October 14th, 2025, the United States government moved to seize 127,271 bitcoin. At the time, about fifteen billion dollars. The Justice Department called it the largest forfeiture action in its history.
+[S08] But the bitcoin will turn out to be the least of his problems. (beat)
 
-[S06] Prosecutors said the money traced back to an empire of scam compounds. And the man they accused of running it was a 38-year-old tycoon who'd been treated like royalty.
+**[SPONSOR SLOT]**
 
-[S07] His company was called the Prince Group. (pause)
+[S09] This video covers allegations of human trafficking, forced labour and violence. Chen Zhi and the Prince Group deny all wrongdoing, and he hasn't been convicted of any crime. Our research is based on court filings, government statements, reports by Amnesty International and the UN, and investigative journalism. We weren't able to independently verify every detail. Sources are in the description.
 
 **[TITLE CARD]**
 
 ---
 
-## CHAPTER 1 — WRONG NUMBER  ~1:15
+## CHAPTER 1 — WRONG NUMBER
 
-[S08] Investigators have a name for this kind of scam. In Chinese, *sha zhu pan.* In English: pig butchering.
+[S10] Elkhart, Kansas. A small town in the far southwest corner of the state.
 
-[S09] The name is as ugly as the method. First, you fatten the pig. Then, you slaughter it.
+[S11] Shan Hanes is the CEO of the local bank, Heartland Tri-State. He's married to a schoolteacher, and they have three daughters. He's exactly the kind of person a small town trusts with its money.
 
-[S10] The fattening takes weeks. Sometimes months. The stranger who texted by mistake becomes a friend. Good morning messages. Photos of meals and sunsets. Someone who asks how your day went, and remembers the answer.
+[S12] In late 2022, according to federal prosecutors, Hanes is targeted by a scam. And not just any scam. Investigators have a name for this one. In Chinese, *sha zhu pan.* In English: pig butchering.
 
-[S11] Then, almost casually, money comes up. Your new friend has been doing very well trading crypto. A relative taught them. There's an app. They could show you, if you like.
+[S13] The name describes the method. First, you fatten the pig. Then, you slaughter it.
 
-[S12] You start small. A few hundred dollars. And it works. The balance goes up. You even withdraw a little, just to check. And it arrives.
+[S14] It usually starts with a message from a stranger. A wrong number, a friendly hello on social media. The stranger becomes a friend. Good morning messages. Photos of meals and sunsets. Someone who asks how your day went, and remembers the answer.
 
-[S13] That first withdrawal is the hook. Real money, paid out on purpose, so you'll trust everything that comes next.
+[S15] Then, almost casually, money comes up. The new friend has been doing very well trading crypto. There's an app. They could show you how.
 
-[S14] So you put in more. Savings. Retirement accounts. Some victims borrow money or take loans against their homes. And the number on the screen keeps climbing.
+[S16] The app looks real. You put money in and the balance goes up. You can even take a little out, just to check. That first withdrawal is the hook: real money, paid out on purpose, so you'll trust everything that comes next.
 
-[S15] Then you try to take it all out. And suddenly there's a problem. A tax you need to pay first. A fee. A verification deposit.
+[S17] So you put in more. And when you try to take it all out, suddenly there's a tax to pay first. Then a fee. Then the app stops loading. The money was never invested. Every dollar went straight to the people on the other end. (beat)
 
-[S16] Pay it, and there's another one. Until one day the app stops loading. And your friend stops answering. (pause)
+[S18] Hanes doesn't just lose his own money. Between May and July 2023, prosecutors say, he makes ten wire transfers out of the bank, to crypto wallets controlled by the scammers.
 
-[S17] The money was never invested. The app was a stage set. Every dollar went straight to the people on the other end.
+[S19] In total: forty-seven point one million dollars.
 
-[S18] In 2024 alone, the FBI recorded 5.8 billion dollars in reported losses to cryptocurrency investment fraud, the category pig butchering falls into. Nearly a third of all crypto fraud losses came from people over sixty. And that only counts Americans who came forward.
+[S20] And that's not all. Prosecutors say he lies to the bank's board, its investors and its employees about where the money went.
 
-[S19] That's the side of the scam victims see. But the people sending those messages often have a story of their own. (pause)
+[S21] On July 28th, 2023, regulators shut Heartland Tri-State down. The FDIC absorbs the forty-seven million dollar loss. Investors lose nine million more.
 
----
+[S22] Hanes pleads guilty to embezzlement. In August 2024, a judge sentences him to more than twenty-four years in federal prison. That's twenty-nine months more than prosecutors asked for.
 
-## CHAPTER 2 — THE OTHER SIDE OF THE PHONE  ~3:45
+[S23] There's no evidence the people who scammed Shan Hanes had anything to do with the Prince Group. But his case shows what this kind of scam can do. And he's far from alone.
 
-[S20] Picture a job ad. Customer service, maybe marketing. Good salary. Free housing. Flights paid. Computer skills and a second language are a plus.
+[S24] In 2024, the FBI recorded 5.8 billion dollars in reported losses to cryptocurrency investment fraud in the U.S. Nearly a third of all crypto fraud losses came from people over sixty.
 
-[S21] People answer ads like this from across Asia and beyond. Many are young. Many are educated. That's exactly who the recruiters want.
-
-[S22] They fly in. Someone meets them at the airport. They're driven, sometimes for hours, to a complex behind high walls. And then their passports are taken.
-
-[S23] Survivors describe the same things again and again. Quotas: a number of people to contact, an amount of money to bring in. Fines for missing them. "Debts" for the cost of getting them there, which only grow. Locked doors. Guards.
-
-[S24] And for those who refuse, or try to leave, survivors describe beatings and worse. (pause)
-
-[S25] In June 2025, Amnesty International published an investigation into Cambodia's scam compounds. It documented at least fifty-three of them, and interviewed fifty-eight survivors, nine of them children.
-
-[S26] Forty said they had been tortured or ill-treated. In thirty-two cases, Amnesty concluded, what happened met the international legal definition of slavery.
-
-[S27] The report's title said it plainly: *"I was someone else's property."*
-
-[S28] And asking for help was dangerous. One survivor told Amnesty the police *"work for the compound,"* and that requests for help were reported straight back to the bosses.
-
-[S29] How big is this? In 2023, the UN human rights office estimated that around one hundred thousand people in Cambodia may be held in situations where they're forced to run online scams. And at least a hundred and twenty thousand more in Myanmar.
-
-[S30] In Cambodia, much of it was centred on one place: Sihanoukville, a coastal city that boomed with casinos, then emptied out, leaving behind half-finished towers and walled compounds.
-
-[S31] And behind many of those walls, American and British authorities allege, was one company. (pause)
+[S25] So who's sending all those messages? (beat)
 
 ---
 
-## CHAPTER 3 — THE PRINCE  ~6:30
+## CHAPTER 2 — GOLDEN FORTUNE
 
-[S32] Chen Zhi was born in 1987, in Fujian province, in southeastern China.
+[S26] It usually starts with a job ad. Customer service, maybe marketing. Good salary. Free housing. Flights paid.
 
-[S33] According to his company's own biography, he got his start running an internet café and gaming centres in the city of Fuzhou.
+[S27] People answer ads like these from across Asia and beyond. They fly in. Someone meets them at the airport. They're driven to a complex behind high walls. And then, survivors say, their passports are taken.
 
-[S34] By the early 2010s, he was in Cambodia. And at just twenty-seven, he founded the Prince Group.
+[S28] They're given quotas: a number of people to contact, an amount of money to bring in. They're told they owe a debt for the cost of getting them there. And the debt only grows.
 
-[S35] On paper, it was everything a modern conglomerate should be. Real estate. Banking. An airline. Gleaming towers and polished promotional videos about building a new Cambodia.
+[S29] In 2023, the UN human rights office estimates that around one hundred thousand people in Cambodia may be held in situations where they're forced to run online scams.
 
-[S36] Chen became a Cambodian citizen. He was granted the title *Neak Oknha*, an honour reserved for the country's wealthiest benefactors. He moved in the highest political circles, and was reported to have served as an adviser to Cambodia's top leaders.
+[S30] Much of it is centred on Sihanoukville, a coastal city that boomed with casinos, then emptied out, leaving behind half-finished towers and walled compounds.
 
-[S37] The United States Treasury would later describe him very differently: as a Chinese émigré directing a transnational criminal organization.
+[S31] In early 2024, Radio Free Asia publishes an investigation into one of those compounds. It's called Golden Fortune.
 
-[S38] So which was he? Visionary tycoon, or something else entirely? In October 2025, American prosecutors gave their answer. (pause)
+[S32] Fourteen people who live nearby talk to its reporters, including current and former employees. Their accounts line up.
 
----
+[S33] They say they've seen security guards violently subdue workers who tried to escape, and drag them back inside. There's reportedly a fifty-dollar bounty for every escaped worker brought back.
 
-## CHAPTER 4 — THE INDICTMENT  ~8:00
+[S34] One current employee describes a building called B1. That's where, they say, disobedient workers are held, and punished. (beat)
 
-[S39] On October 14th, 2025, an indictment was unsealed in federal court in Brooklyn, New York. It charged Chen Zhi, also known as "Vincent," with wire fraud conspiracy and money laundering conspiracy. If convicted, he faces up to forty years in prison.
+[S35] So who runs Golden Fortune? RFA's reporting links it to one of Cambodia's most powerful companies: the Prince Group.
 
-[S40] What follows are allegations. Chen and the Prince Group have denied any wrongdoing, calling the accusations baseless.
+[S36] A Prince Group spokesperson tells RFA the company built Golden Fortune, but only at the request of a client. The spokesperson won't say who. The group also denies owning or managing the compound.
 
-[S41] Prosecutors allege that, under Chen's direction, the Prince Group trafficked thousands of migrant workers into at least ten fortified scam compounds across Cambodia.
+[S37] A year later, in June 2025, Amnesty International publishes its own investigation into Cambodia's scam compounds. It documents at least fifty-three of them and interviews fifty-eight survivors. Nine of them are children.
 
-[S42] One was called Golden Fortune. According to the indictment, its construction was overseen around 2019 by one of Chen's co-conspirators.
+[S38] Forty say they were tortured or ill-treated. In thirty-two cases, Amnesty concludes, what happened meets the international legal definition of slavery.
 
-[S43] Inside, prosecutors say, workers ran pig-butchering scams on victims around the world. In the U.S. alone, the indictment says more than eighteen million dollars was taken from over two hundred and fifty victims and laundered for the group.
+[S39] The report's title says it plainly: *"I was someone else's property."*
 
-[S44] And the money, prosecutors say, was staggering. At its peak, the operation was allegedly bringing in as much as thirty million dollars a day.
+[S40] One survivor tells Amnesty there's no point asking the police for help. They *"work for the compound,"* and report requests for help straight back to the bosses.
 
-[S45] Prosecutors also say Chen was no distant figurehead. They allege he directed the compounds' operations, and kept ledgers of bribes.
-
-[S46] In one example, they allege, a three-million-dollar yacht was bought in 2019 for a senior official of an unnamed foreign government.
-
-[S47] And in one of the darkest details, prosecutors allege Chen personally approved the beating of a man believed to be causing trouble at a compound, with one instruction. That he not be *"beaten to death."* (pause)
-
-[S48] The proceeds, prosecutors say, were laundered in part through bitcoin mining operations, turning scam money into what looked like freshly mined, clean bitcoin.
-
-[S49] And then, allegedly, spent. On a London townhouse. A yacht. Fine art.
-
-[S50] But the most remarkable part of this case wasn't what the government said Chen had done. It was what the government already had. (pause)
+[S41] Golden Fortune is just one compound. U.S. prosecutors will later claim the Prince Group was behind at least ten. (beat)
 
 ---
 
-## CHAPTER 5 — THE FIFTEEN BILLION DOLLAR QUESTION  ~10:45
+## CHAPTER 3 — THE PRINCE
 
-[S51] Alongside the charges, the Justice Department filed to seize 127,271 bitcoin. Prosecutors say the coins had been held in wallets controlled by Chen Zhi himself.
+[S42] Chen Zhi is born in 1987, in Fujian province, in southeastern China.
 
-[S52] Here's the strange part. The government wasn't chasing that bitcoin. It already had it.
+[S43] According to his company's own biography, he gets his start running an internet café and gaming centres in the city of Fuzhou.
 
-[S53] Bitcoin's records are public. Every transaction lives forever on the blockchain. And on December 29th, 2020, roughly a hundred and twenty-seven thousand bitcoin were drained from the wallets of a Chinese mining pool called LuBian, in under two hours.
+[S44] By the early 2010s, he's in Cambodia. And at just twenty-seven, he founds the Prince Group. ⚠
 
-[S54] There was no public announcement. No police report anyone could point to. The theft only came to wide attention in August 2025, when the blockchain analytics firm Arkham flagged it.
+[S45] On paper, it's everything a modern conglomerate should be. Real estate. Banking. An airline. Gleaming towers and polished promotional videos about building a new Cambodia.
 
-[S55] According to reporting since, those coins belonged to Chen Zhi before they vanished. And then they barely moved. For years.
+[S46] Chen becomes a Cambodian citizen. He's granted the title *Neak Oknha*, an honour reserved for the country's wealthiest benefactors. He moves in the highest political circles, and is reported to have served as an adviser to Cambodia's top leaders. ⚠
 
-[S56] Then, in November 2025, a Chinese government cybersecurity agency, the National Computer Virus Emergency Response Center, published a report with a stunning claim: that the 2020 heist was a state-level operation. Most likely, it said, by the United States.
+[S47] To the outside world, he's a self-made success story. A young man who arrived with nothing, and built an empire.
 
-[S57] Its argument: ordinary hackers cash out fast. Whoever took these coins sat on them. That, the report said, is "clearly inconsistent with the nature of ordinary hackers."
-
-[S58] The U.S. rejected the accusation. Many crypto analysts are sceptical of it too. But court filings made public so far don't spell out exactly how the government came to control the coins.
-
-[S59] So the question still hangs there. Who took fifteen billion dollars' worth of bitcoin in 2020, and how did it end up in American hands? (pause)
-
-[S60] Whatever the answer, Chen Zhi's empire was about to come apart.
+[S48] But in Washington and London, investigators are building a very different picture. (beat)
 
 ---
 
-## CHAPTER 6 — THE FALL  ~13:00
+## CHAPTER 4 — FOLLOW THE MONEY
 
-[S61] The same day the indictment was unsealed, the U.S. Treasury designated the Prince Group a transnational criminal organization, and sanctioned 146 people and entities tied to it, together with the United Kingdom, where assets were frozen.
+[S49] October 14th, 2025. Brooklyn, New York. Federal prosecutors unseal an indictment against Chen Zhi, also known as "Vincent."
 
-[S62] Regulators also cut off Huione Group, a Cambodian financial network accused of laundering money for scammers and cybercriminals, from the American financial system.
+[S50] The charges: wire fraud conspiracy and money laundering conspiracy. If he's convicted, he faces up to forty years in prison. He isn't in custody. ⚠
 
-[S63] In Cambodia, where Chen had been an honoured figure, the pressure kept building. In December 2025, his Cambodian citizenship was revoked by royal decree.
+[S51] Prosecutors allege that under Chen's direction, the Prince Group trafficked thousands of migrant workers into at least ten fortified compounds across Cambodia, and forced them to run scams.
 
-[S64] In early January 2026, Cambodian authorities announced they had arrested Chen Zhi and two other Chinese nationals. And sent them to China, at Beijing's request.
+[S52] Golden Fortune is named in the indictment. Prosecutors say its construction was overseen around 2019 by one of Chen's co-conspirators.
 
-[S65] Not to the United States, where he'd been indicted. To China. (pause)
+[S53] People living near the compounds, prosecutors say, saw escaped workers *"beaten until they are barely alive."*
 
-[S66] In July 2026, Chinese authorities formally arrested him. Prosecutors there are pursuing allegations including fraud and illegal gambling operations. And they added a new charge: intentional injury.
+[S54] And the money is staggering. At its peak, prosecutors claim, the operation brought in as much as thirty million dollars a day.
 
-[S67] Under Chinese law, in the most serious cases, where an injury causes death or severe harm through especially cruel means, that charge can carry the death penalty.
+[S55] But Chen, they allege, is no distant figurehead. They say he directed the compounds' operations, and kept ledgers of bribes. In one example, a three-million-dollar yacht was allegedly bought in 2019 for a senior official of an unnamed foreign government.
 
-[S68] That's not an abstract threat. Earlier in 2026, Chinese state media reported that eleven members of the Ming family, a crime clan linked to scam centres in Myanmar, had been executed.
+[S56] Then there's the most chilling detail. Prosecutors allege Chen personally approved the beating of a man believed to be causing trouble at a compound. With one condition: that he not be *"beaten to death."* (beat)
 
-[S69] Meanwhile, the money is being chased around the world. In May 2026, a Hong Kong court froze around nine billion Hong Kong dollars in assets linked to Chen and his associates. In June, the U.S. sanctioned another nine people and twenty-six entities. In October, Cambodia froze nearly a billion U.S. dollars in Prince Group assets. Prince Bank was put into liquidation.
+[S57] So how do you move that much scam money without anyone noticing?
 
-[S70] At the time of this video, Chen Zhi has not been convicted of anything, in any country. Whether he will ever answer the American charges is an open question. ⚠ *update before publishing* (pause)
+[S58] According to prosecutors, part of the answer is bitcoin mining.
+
+[S59] Here's why that matters. Every bitcoin transaction is recorded on the blockchain, a public ledger anyone can read. Think of it as a bank statement for the entire world, with account numbers instead of names. If stolen bitcoin moves, investigators can follow it.
+
+[S60] But newly mined bitcoin is different. It's like freshly printed cash. It has no history, so it looks clean.
+
+[S61] Prosecutors allege the Prince Group used mining operations to make scam money look like it came from mining. The bitcoin ended up in wallets they say Chen personally controlled. And from there, they say, it bought a London townhouse, a yacht and fine art.
+
+[S62] And on the same day as the indictment, the Justice Department files to seize the contents of those wallets: 127,271 bitcoin, worth around fifteen billion dollars. It calls this the largest forfeiture action in its history.
+
+[S63] But how did the U.S. government get its hands on Chen Zhi's bitcoin? (beat)
 
 ---
 
-## OUTRO — THE TEXTS KEEP COMING  ~15:30
+## CHAPTER 5 — THE MISSING BITCOIN
 
-[S71] It would be satisfying to end there. The prince falls. The empire crumbles.
+[S64] Remember LuBian, the mining pool robbed in December 2020?
 
-[S72] But in January 2026, Amnesty reported that thousands of people had been released from, or escaped, at least seventeen compounds in a matter of weeks. Many were left with no support, and no way home.
+[S65] For almost five years, the theft is a secret. Then, in August 2025, the blockchain analytics firm Arkham Intelligence goes digging through old transactions, and finds it.
 
-[S73] By June, Amnesty said the evidence suggested many compounds had simply sidestepped the crackdown. Of seventy-three survivors it interviewed, not one had been officially recognized as a trafficking victim.
+[S66] Arkham calls it the biggest crypto theft in history. Its analysis suggests the attacker may have exploited weak security in the way LuBian generated its private keys, the secret codes that control bitcoin. That explanation isn't settled. ⚠
 
-[S74] One man is in custody. The industry he's accused of building is still running. (pause)
+[S67] Then comes the twist. According to reporting since, the coins taken from LuBian belonged to Chen Zhi.
 
-[S75] So the next time a stranger texts you by mistake, remember there may be two victims in that conversation.
+[S68] And they appear to be the very same bitcoin the U.S. government now says it holds.
 
-[S76] And only one of them is free to put down the phone.
+[S69] Which raises an obvious question. If someone stole Chen Zhi's bitcoin in 2020, who was it?
+
+[S70] In November 2025, a Chinese government cybersecurity agency, the National Computer Virus Emergency Response Center, offers an answer. It claims the hack was a state-level operation. Most likely, it says, by the United States.
+
+[S71] Its argument: ordinary hackers cash out fast. Whoever took these coins sat on them for years. That, the report says, is *"clearly inconsistent with the nature of ordinary hackers."*
+
+[S72] The U.S. rejects the accusation. Many crypto analysts are sceptical of it too. But the court filings made public so far don't spell out exactly how the government came to control the coins. ⚠
+
+[S73] Was it a hack? A seizure? A deal with someone on the inside? For now, we don't know. (beat)
+
+[S74] And by the time anyone starts asking, Chen Zhi has bigger things to worry about.
+
+---
+
+## CHAPTER 6 — THE FALL
+
+[S75] The same day the indictment is unsealed, the U.S. Treasury designates the Prince Group a transnational criminal organization. Together with the United Kingdom, it sanctions 146 people and entities. In Britain, Chen's assets are frozen.
+
+[S76] In Cambodia, where Chen has been an honoured figure, the pressure keeps building. In December 2025, his Cambodian citizenship is revoked by royal decree.
+
+[S77] Then, in early January 2026, Cambodian authorities announce they've arrested Chen Zhi and two other Chinese nationals, and sent them to China, at Beijing's request.
+
+[S78] Not to the United States, where he's been indicted. To China. (beat)
+
+[S79] In July 2026, Chinese authorities formally arrest him. Prosecutors there pursue allegations including fraud and illegal gambling. And they add a new charge: intentional injury.
+
+[S80] In the most serious cases, under Chinese law, that charge can carry the death penalty. Earlier that year, Chinese state media reported that eleven members of the Ming family, a crime clan linked to scam centres in Myanmar, had been executed.
+
+[S81] Meanwhile, the money is being chased around the world. In May 2026, a Hong Kong court freezes around nine billion Hong Kong dollars in assets linked to Chen and his associates. In June, the U.S. sanctions another thirty-five people and companies. In October, Cambodia freezes nearly a billion U.S. dollars in Prince Group assets. Prince Bank is put into liquidation.
+
+[S82] At the time of this video, Chen Zhi hasn't been convicted of anything, in any country. Whether he'll ever face the American charges is an open question. ⚠ *update before publishing* (beat)
+
+[S83] As for the compounds: in January 2026, Amnesty reports that thousands of people have been released from, or escaped, at least seventeen compounds in a matter of weeks. Many are left with no support and no way home.
+
+[S84] By June, Amnesty says evidence suggests many compounds have simply sidestepped the crackdown. Of seventy-three survivors it interviewed, not one has been officially recognised as a trafficking victim.
+
+[S85] One man is in custody. The industry he's accused of building is still running. And somewhere right now, someone is typing a friendly message to a stranger.
+
+[S86] If you think you're being targeted by a scam like this, stop sending money and report it. In the U.S., you can file a report with the FBI at ic3.gov. We've included more resources in the description, including organisations that support survivors of trafficking.
 
 **[END CARD]**

@@ -1,95 +1,105 @@
-# Episode 01 — Shot list
+# Episode 01 — Shot list (v2, matches script v2)
 
 Beats match `[S##]` in `script.md`. The scene IDs (SC##, UI_*) are defined in `image-prompts.md`.
-There are about **150 shots**, most 4–8 seconds long. Every scene set is reused several times with a different camera move, so ~19 scene sets cover the whole video.
+Each scene set is reused with different camera moves, so ~21 sets cover the video.
 
-**Animation vocabulary** (the building blocks the animation tool will support):
-`push` slow zoom-in · `pull` zoom-out · `pan L/R` · `parallax` layers at different depths · `walk` figure moves · `flicker` light instability · `fog` · `rain` · `glow` pulsing screen light · `type` typewriter text · `count` number counting up · `glitch` digital break-up · `cut` hard cut · `fade` · `stamp` text slam
+**Animation vocabulary:** `push` zoom-in · `pull` zoom-out · `pan L/R` · `parallax` · `walk` · `flicker` · `fog` · `rain` · `glow` · `type` typewriter · `count` number counter · `glitch` · `cut` · `fade` · `stamp` text slam
 
-Labels: **[ILLUS]** = show a small "Illustration" tag. **[ALLEG]** = show an "Allegations" tag for the chapter.
+Labels: **[ILLUS]** = small "Illustration" tag · **[ALLEG]** = "Allegations" tag
 
 | Beat | Scene | Shots (camera / animation) | On-screen text |
 |---|---|---|---|
-| S01 | SC01 | 1) wide living room, push, lamp glow, phone buzz light pulse | [ILLUS] |
-| S02 | UI_CHAT | 1) phone close-up, bubble types in with notification sound 2) cut to SC01 figure, glow on hands | chat: "Hi Sarah! Are we still on for golf Saturday?" / "Sorry, wrong number." |
-| S03 | UI_CHAT | 1) reply bubble arrives, "Mia is typing…" | chat: "Oh no, so sorry! Your profile picture is lovely, by the way. I'm Mia." |
-| S04 | UI_CHAT → SC02 | 1) push into phone screen, glitch transition 2) SC02 scam floor, slow pull, fluorescent flicker 3) SC03 exterior, razor wire, spotlight sweep | — |
-| S05 | UI_STAT + SC11 | 1) SC11 courthouse at dawn, push 2) UI_STAT count to 127,271 BTC, then $15,000,000,000 | "OCT 14, 2025" type; "127,271 BTC" / "≈ $15 BILLION" |
-| S06 | SC03 → SC09 | 1) compound at night, pan R 2) tower, push to the lone suit figure at the window | — |
-| S07 | SC09 | 1) silhouette turns slightly (2-frame puppet), lights of the tower flicker | stamp: "THE PRINCE GROUP" |
-| TITLE | UI_TITLE | title card over SC03 + rain, 6 s | episode title |
-| S08 | UI_TITLE + SC02 | 1) chapter card "1 — WRONG NUMBER" 2) SC02 floor, pan L | type: "杀猪盘 — sha zhu pan" → "PIG BUTCHERING" |
-| S09 | UI_TITLE | 1) two-word stamps over black: "FATTEN." then "SLAUGHTER." (red) | — |
-| S10 | UI_CHAT | 1) montage of bubbles: "Good morning ☀️", photo of a sunset (drawn), "How did the meeting go?" 2) SC01 figure smiling glow (lamp warmer) | [ILLUS] |
-| S11 | UI_CHAT + UI_APP | 1) chat: "My uncle taught me crypto trading 😊" 2) app splash screen fades in | — |
-| S12 | UI_APP | 1) deposit $500 → balance count up, green chart climbs 2) "Withdrawal successful: $100" toast | — |
-| S13 | UI_APP | 1) freeze on the toast, red circle around it | "THE HOOK" |
-| S14 | SC01 fig2 + UI_APP | 1) kitchen table, laptop glow, push 2) deposits stacking: $5,000… $40,000… $210,000 | — |
-| S15 | UI_APP | 1) "Withdraw all" tap → pop-up "TAX REQUIRED: 20%" 2) pop-up "VERIFICATION DEPOSIT" | — |
-| S16 | UI_APP + UI_CHAT | 1) spinner that never ends 2) chat messages "Delivered" with no reply, phone screen dims | — |
-| S17 | UI_APP | 1) app UI dissolves like a stage set (layers slide away to black) | — |
-| S18 | UI_STAT | 1) "$5.8 BILLION" count up 2) "~30% FROM PEOPLE OVER 60" | source: FBI IC3 2024 |
-| S19 | SC02 | 1) slow push toward the back of the worker in the foreground | — |
-| S20 | UI_TITLE + UI_DOC | 1) chapter card "2 — THE OTHER SIDE OF THE PHONE" 2) fake job ad card (drawn): "Customer Service — High Salary — Free Housing — Flights Paid" | [ILLUS] |
-| S21 | UI_MAP | 1) map: lines converge on Cambodia from many countries | — |
-| S22 | SC05 | 1) figure with suitcase at night, walk 2) van drives right with parallax road 3) SC03 gate closes (gate layer slides), red lamp | — |
-| S23 | SC02 + UI_STAT | 1) floor with guard walking between rows 2) quota board overlay: "TARGET: 20 CONTACTS / DAY", "DEBT: $3,000 → $4,500" | [ILLUS] |
-| S24 | SC07 | 1) corridor push to guard, bulb flicker 2) half-open door with red light, sound only | — |
-| S25 | UI_DOC | 1) report cover (drawn, no logo) slides in 2) stats: 53 compounds / 58 survivors / 9 children | source: Amnesty Intl, June 2025 |
-| S26 | UI_STAT | 1) "40 — tortured or ill-treated" 2) "32 — slavery" (red) | — |
-| S27 | UI_DOC | 1) quote, type: "I was someone else's property." | — |
-| S28 | SC03 + UI_DOC | 1) gate exterior, distant police-car silhouette with blue light passing 2) quote: "work for the compound" | — |
-| S29 | UI_MAP | 1) map zoom on Cambodia "~100,000" then Myanmar "120,000+" pulses | source: UN OHCHR, 2023 |
-| S30 | SC04 | 1) dusk skyline, slow pan R, cranes still 2) casino lights flicker | "SIHANOUKVILLE, CAMBODIA" |
-| S31 | SC03 | 1) pull back to reveal a wall stretching across the frame | — |
-| S32 | UI_TITLE + UI_MAP | 1) chapter card "3 — THE PRINCE" 2) map: Fujian, China highlighted | "1987 — FUJIAN, CHINA" |
-| S33 | SC08 | 1) internet café, CRT glow flicker, push to young figure | [ILLUS] "FUZHOU" |
-| S34 | UI_MAP + SC09 | 1) route line China → Cambodia 2) tower rises (layer slides up) | "PRINCE GROUP — FOUNDED AT 27" |
-| S35 | SC09 | 1) montage of drawn icons: building, bank, plane 2) tower at night, parallax | — |
-| S36 | SC10 | 1) ballroom, push 2) handshake figures, flash-bulb pops | "NEAK OKNHA" |
-| S37 | UI_DOC | 1) Treasury-style document (no seal), line highlights: "transnational criminal organization" | — |
-| S38 | SC09 | 1) figure at window, the city lights below turn from orange to red | — |
-| S39 | UI_TITLE + SC11 | 1) chapter card "4 — THE INDICTMENT" 2) courthouse, rain, camera tripods 3) UI_DOC: case caption | "UNITED STATES v. CHEN ZHI" · "Wire fraud conspiracy · Money laundering conspiracy" · "Max: 40 years" |
-| S40 | UI_TITLE | 1) clean card | [ALLEG] "These are allegations. Chen Zhi and Prince Group deny wrongdoing." |
-| S41 | UI_MAP + SC03 | 1) map of Cambodia, 10 red compound dots appear one by one 2) compound exterior push | "AT LEAST 10 COMPOUNDS" |
-| S42 | SC03 | 1) construction feel: cranes over compound (reuse SC04 crane layer) | "GOLDEN FORTUNE — c. 2019" |
-| S43 | SC02 + UI_MAP | 1) floor, glow pulsing 2) map lines from Cambodia to the US | "$18M+ · 250+ US VICTIMS (alleged)" |
-| S44 | UI_STAT | 1) counter racing to "$30,000,000 / DAY" | "(alleged, at peak)" |
-| S45 | UI_DOC | 1) ledger page (drawn), rows blur in, red circle | "LEDGERS OF BRIBES (alleged)" |
-| S46 | SC12 | 1) yacht at night, slow pan, water shimmer | "$3M YACHT — 2019 (alleged)" |
-| S47 | SC07 | 1) corridor, bulb flickers and dies 2) black screen, quote types | "…not 'beaten to death.'" |
-| S48 | SC14 + UI_CHAIN | 1) mining farm, LED glow, fan rotation 2) dirty coins → "freshly mined" coins animation | — |
-| S49 | SC13 + SC12 + UI_DOC | 1) London townhouse in rain 2) yacht 3) gallery frame silhouette (drawn) | — |
-| S50 | SC09 | 1) slow pull back from the tower to black | — |
-| S51 | UI_TITLE + UI_CHAIN | 1) chapter card "5 — THE $15 BILLION QUESTION" 2) wallet nodes labelled "Allegedly controlled by Chen Zhi" | "127,271 BTC" |
-| S52 | UI_CHAIN | 1) the wallet icon flips from Chen to "U.S. GOVERNMENT CUSTODY" | — |
-| S53 | SC15 + UI_CHAIN | 1) hacker room, screen glow 2) a 2-hour timer while the balance drains to 0 | "DEC 29, 2020 — LUBIAN MINING POOL" |
-| S54 | UI_CHAIN | 1) dormant wallet, calendar pages fly 2021 → 2025 2) "Arkham, Aug 2025" flag pops | — |
-| S55 | UI_CHAIN | 1) wallet sits still, dust particles (subtle) | — |
-| S56 | UI_DOC | 1) report cover (drawn, no seal), push | "CVERC report, Nov 2025" |
-| S57 | UI_DOC | 1) quote, type | "'clearly inconsistent with the nature of ordinary hackers'" |
-| S58 | SC11 | 1) courthouse at night, one window lit | "U.S.: rejects claim" |
-| S59 | SC15 | 1) hooded figure, screens go dark one by one | "WHO TOOK IT?" |
-| S60 | SC09 | 1) tower lights shut off floor by floor | — |
-| S61 | UI_TITLE + SC16 | 1) chapter card "6 — THE FALL" 2) government building, push 3) map US + UK pulse | "146 SANCTIONED" |
-| S62 | UI_MAP | 1) a line from Cambodia to the US snaps | "HUIONE GROUP — CUT OFF" |
-| S63 | UI_DOC | 1) document with a red "REVOKED" stamp | "DEC 2025 — CITIZENSHIP REVOKED" |
-| S64 | SC17 | 1) tarmac, rain, the three figures walk to the plane 2) plane door closes | "JAN 2026" |
-| S65 | UI_MAP | 1) route arrow starts toward the US, fades, and redirects to China | — |
-| S66 | SC18 | 1) courtroom, push to the defendant's box | "JULY 2026 — FORMALLY ARRESTED IN CHINA" |
-| S67 | UI_DOC | 1) "INTENTIONAL INJURY", Article 234 text block, red underline | — |
-| S68 | UI_STAT | 1) black card: "11" fades in slowly | "Ming family — executed (state media, 2026)" |
-| S69 | UI_MAP | 1) freeze icons pop: Hong Kong HK$9B (May), US +35 sanctioned (June), Cambodia ~$1B (Oct) 2) a bank icon cracks | — |
-| S70 | UI_TITLE | 1) plain card | "Not convicted in any country (as of publication)" ⚠ |
-| S71 | SC09 | 1) tower, dark, rain | — |
-| S72 | SC19 | 1) gate open at dawn, figures walk out 2) pull wide: empty road | "JAN 2026 — 17+ COMPOUNDS" |
-| S73 | SC03 | 1) a compound at night, lights still on, fog | "73 SURVIVORS — 0 RECOGNISED" |
-| S74 | SC02 | 1) scam floor, everyone still typing, slow pull | — |
-| S75 | SC01 + UI_CHAT | 1) living room again (call back to the cold open) 2) new bubble arrives: "Hi Sarah!…" | — |
-| S76 | SC02 front | 1) worker's hand sets the phone down… picks it back up. Cut to black | — |
-| END | UI_TITLE | end card + sources reminder | "Sources in description" |
+| S01 | SC14 | 1) mining farm, LEDs blinking, slow push 2) UI_STAT hash-rate bar fills to ~6% of a globe ring | "DECEMBER 2020" · "LUBIAN MINING POOL" |
+| S02 | UI_CHAIN | 1) wallet balance drains fast, clock spins | "≈127,000 BTC" · "≈$3.5 BILLION" |
+| S03 | UI_CHAIN | 1) dozens of tiny arrows fly from LuBian to the thief's address, each with a message-bubble icon, counter to 1,516 | "1,516 MESSAGES" |
+| S04 | UI_CHAIN | 1) thief wallet sits still; calendar pages flip 2021 → 2025; dust particles | — |
+| S05 | SC11 | 1) courthouse at dawn, push 2) wallet icon slides into a "U.S. GOVERNMENT" vault icon | — |
+| S06 | UI_STAT → SC09 | 1) count "$15,000,000,000" 2) tower at night, push to the suit silhouette at the window | — |
+| S07 | SC03 | 1) compound exterior, razor wire, spotlight sweep, pan R | — |
+| S08 | SC09 | 1) silhouette at the window; lights below flicker red | — |
+| SPONSOR | — | (sponsor segment) | — |
+| S09 | UI_TITLE | 1) plain card, text fades line by line | warning + sources text |
+| TITLE | UI_TITLE | title card over SC03 + rain | episode title |
+| S10 | UI_TITLE + SC20 | 1) chapter card "1 — WRONG NUMBER" 2) UI_MAP zoom to SW Kansas 3) small-town main street, grain elevator, dusk | "ELKHART, KANSAS" |
+| S11 | SC20 | 1) bank exterior, push to the lit office window; figure at a desk | "SHAN HANES — CEO, HEARTLAND TRI-STATE BANK" |
+| S12 | SC20 + UI_TITLE | 1) office window, phone glow 2) type: "杀猪盘 — sha zhu pan" → "PIG BUTCHERING" | "Late 2022 (per prosecutors)" |
+| S13 | UI_TITLE | 1) stamps on black: "FATTEN." then "SLAUGHTER." (red) | — |
+| S14 | UI_CHAT + SC01 | 1) bubbles: "Hi, is this Sarah?", "Good morning ☀️", a drawn sunset photo 2) living-room figure, lamp warm | [ILLUS] |
+| S15 | UI_CHAT + UI_APP | 1) chat: "I've been doing really well with crypto 😊" 2) app splash fades in | [ILLUS] |
+| S16 | UI_APP | 1) deposit → balance climbs, green chart 2) toast "Withdrawal successful" with a red circle | "THE HOOK" |
+| S17 | UI_APP | 1) "Withdraw all" → "TAX REQUIRED" → "FEE" → endless spinner 2) app dissolves like a stage set | — |
+| S18 | SC20 + UI_DOC | 1) bank at night, one window lit 2) wire-transfer slips stack, 1 → 10 | "MAY–JULY 2023 · 10 WIRE TRANSFERS" |
+| S19 | UI_STAT | 1) count "$47,100,000" | — |
+| S20 | SC20 | 1) boardroom silhouettes around a table, one figure standing | — |
+| S21 | SC20 | 1) bank exterior by day, the door closes, a notice taped on (drawn, no logos) | "JULY 28, 2023 — BANK CLOSED" |
+| S22 | SC18 | 1) courtroom, push to the defendant | "293 MONTHS (24+ YEARS)" |
+| S23 | UI_TITLE | 1) small text card | "No known link to Prince Group" |
+| S24 | UI_STAT | 1) "$5.8 BILLION" 2) "~30% FROM PEOPLE OVER 60" | source: FBI IC3 2024 |
+| S25 | UI_CHAT | 1) "Mia is typing…" dots hold, then cut to black | — |
+| S26 | UI_TITLE + UI_DOC | 1) chapter card "2 — GOLDEN FORTUNE" 2) drawn job ad: "High salary · Free housing · Flights paid" | [ILLUS] |
+| S27 | SC05 + SC03 | 1) figure with suitcase, walk 2) van on a night road, parallax 3) gate closes, red lamp | — |
+| S28 | SC02 | 1) scam floor, guard walks the rows 2) quota board overlay: "TARGET: 20 / DAY · DEBT: $3,000 → $4,500" | [ILLUS] |
+| S29 | UI_MAP | 1) Cambodia pulses "~100,000" | source: UN OHCHR, 2023 |
+| S30 | SC04 | 1) dusk skyline, idle cranes, casino lights flicker | "SIHANOUKVILLE" |
+| S31 | SC03 + UI_DOC | 1) compound wide 2) drawn news-article frame (no logo) | "GOLDEN FORTUNE" · "Radio Free Asia, 2024" |
+| S32 | SC21 | 1) roadside outside the wall, small silhouettes of residents on motorbikes, dusk | "14 RESIDENTS" |
+| S33 | SC21 + UI_STAT | 1) guard silhouettes chasing a running figure along the wall, quick pan (no violence shown) 2) "$50" stamp | "BOUNTY PER ESCAPEE (reported)" |
+| S34 | SC07 | 1) corridor push; a door with red light; label on the wall | "B1" |
+| S35 | UI_DOC + SC09 | 1) document trail: company names connect by red lines 2) tower | "PRINCE GROUP" |
+| S36 | UI_DOC | 1) quote card | "Built at a client's request" — Prince Group spokesperson |
+| S37 | UI_DOC | 1) report cover (drawn, no logo) 2) stats: 53 compounds / 58 survivors / 9 children | source: Amnesty Intl, June 2025 |
+| S38 | UI_STAT | 1) "40 — tortured or ill-treated" 2) "32 — slavery" (red) | — |
+| S39 | UI_DOC | 1) type the quote | "I was someone else's property." |
+| S40 | SC03 | 1) a police-car silhouette with a blue light passes the gate and doesn't stop | "'work for the compound'" |
+| S41 | UI_MAP | 1) map of Cambodia; red dots appear 1 → 10 | "AT LEAST 10 (alleged)" |
+| S42 | UI_TITLE + UI_MAP | 1) chapter card "3 — THE PRINCE" 2) Fujian highlighted | "1987 — FUJIAN, CHINA" |
+| S43 | SC08 | 1) internet café, CRT flicker, push to the young figure | [ILLUS] "FUZHOU" |
+| S44 | UI_MAP + SC09 | 1) route China → Cambodia 2) tower rises (layer slides up) | "FOUNDED AT 27" |
+| S45 | SC09 | 1) montage of drawn icons: building, bank, plane 2) tower parallax | — |
+| S46 | SC10 | 1) ballroom push 2) handshake, camera-flash pops | "NEAK OKNHA" |
+| S47 | SC09 | 1) figure at the window, the city glowing warm | — |
+| S48 | SC16 | 1) government building at night, windows light up one by one | — |
+| S49 | UI_TITLE + SC11 | 1) chapter card "4 — FOLLOW THE MONEY" 2) courthouse in rain, camera tripods | "OCT 14, 2025 — BROOKLYN" |
+| S50 | UI_DOC | 1) case caption | "UNITED STATES v. CHEN ZHI" · charges · "Max: 40 years" · [ALLEG] |
+| S51 | UI_MAP + SC02 | 1) 10 red dots 2) scam floor, slow pull | — |
+| S52 | SC03 | 1) cranes over the compound (reuse SC04 crane layer) | "GOLDEN FORTUNE — c. 2019" |
+| S53 | SC21 | 1) dark wall at night, a distant flashlight beam, sound only | "'beaten until they are barely alive'" |
+| S54 | UI_STAT | 1) counter racing | "UP TO $30,000,000 / DAY (alleged)" |
+| S55 | UI_DOC + SC12 | 1) ledger page, red circle 2) yacht at night | "LEDGERS OF BRIBES · $3M YACHT (alleged)" |
+| S56 | SC07 | 1) corridor bulb flickers and dies 2) quote types on black | "…not 'beaten to death.'" |
+| S57 | SC14 | 1) mining farm, fans spinning | — |
+| S58 | SC14 | 1) push down a rack aisle | — |
+| S59 | UI_CHAIN | 1) explainer: ledger rows scroll like a bank statement, addresses instead of names; one arrow is followed across nodes | "THE BLOCKCHAIN = A PUBLIC LEDGER" |
+| S60 | UI_CHAIN | 1) a "fresh" coin pops out of a mining block with no history trail | "NEWLY MINED = NO HISTORY" |
+| S61 | UI_CHAIN + SC13 + SC12 | 1) dirty coins enter the mining farm and come out "clean" 2) London townhouse in rain 3) yacht | — |
+| S62 | UI_STAT | 1) "127,271 BTC" → "≈$15,000,000,000" | "LARGEST FORFEITURE IN DOJ HISTORY" |
+| S63 | SC11 | 1) courthouse, one window lit, slow push | — |
+| S64 | UI_TITLE + SC14 | 1) chapter card "5 — THE MISSING BITCOIN" 2) callback to the mining farm, now dark | — |
+| S65 | SC15 | 1) analyst silhouette at monitors (no hood), screens scroll cyan data | "ARKHAM INTELLIGENCE — AUG 2025" |
+| S66 | UI_CHAIN | 1) a lock icon with a small key that cracks | "WEAK KEY GENERATION? (unconfirmed)" |
+| S67 | UI_CHAIN | 1) LuBian wallet relabels "Chen Zhi (reported)" | — |
+| S68 | UI_CHAIN | 1) thief wallet → U.S. vault icon; the two numbers align | — |
+| S69 | SC15 | 1) the analyst's screens all show one "?" (drawn) | — |
+| S70 | UI_DOC | 1) report cover (no seal) | "CVERC report, Nov 2025" |
+| S71 | UI_DOC | 1) type the quote | "'clearly inconsistent with the nature of ordinary hackers'" |
+| S72 | SC11 | 1) courthouse at night | "U.S.: rejects claim" |
+| S73 | UI_TITLE | 1) three words stamp one by one | "HACK? · SEIZURE? · INSIDER?" |
+| S74 | SC09 | 1) tower lights shut off floor by floor | — |
+| S75 | UI_TITLE + SC16 | 1) chapter card "6 — THE FALL" 2) government building, push 3) map: US + UK pulse | "146 SANCTIONED" |
+| S76 | UI_DOC | 1) document with a red "REVOKED" stamp | "DEC 2025 — CITIZENSHIP REVOKED" |
+| S77 | SC17 | 1) tarmac in rain, three figures walk to the plane 2) the door closes | "JAN 2026" |
+| S78 | UI_MAP | 1) the route arrow starts toward the US, fades, and redirects to China | — |
+| S79 | SC18 | 1) courtroom, push to the defendant's box | "JULY 2026 — FORMALLY ARRESTED IN CHINA" |
+| S80 | UI_DOC + UI_STAT | 1) "INTENTIONAL INJURY", red underline 2) "11" fades in on black | "Ming family — executed (state media)" |
+| S81 | UI_MAP | 1) freeze icons pop: HK$9B (May), +35 sanctioned (June), ~$1B (Oct) 2) a bank icon cracks | — |
+| S82 | UI_TITLE | 1) plain card | "Not convicted in any country (as of publication)" ⚠ |
+| S83 | SC19 | 1) gate open at dawn, figures walk out 2) pull wide: empty road | "JAN 2026 — 17+ COMPOUNDS" |
+| S84 | SC03 | 1) a compound at night, lights still on, fog | "73 SURVIVORS — 0 RECOGNISED" |
+| S85 | SC02 + UI_CHAT | 1) scam floor, everyone still typing, slow pull 2) a new bubble appears: "Hi, is this Sarah?" | — |
+| S86 | UI_TITLE | 1) resources card | "Report scams: ic3.gov · Resources in description" |
+| END | UI_TITLE | end card | — |
 
 ## Sound plan
-- Music: low drone pads, a single repeating piano note in the cold open; drop to silence on each (pause).
-- Sound effects: phone buzz, typing, fluorescent hum (SC02), rain (SC13/SC17), crowd murmur (SC10), fan hum (SC14).
-- I'll generate rain and drone layers in code; licensed music is up to you (e.g. Epidemic Sound or Artlist).
+- Music: low drone pads under everything; short swells on the (beat) marks rather than silence.
+- Sound effects: mining-fan hum (SC14), phone buzz and typing (UI_CHAT), fluorescent hum (SC02), rain (SC13/SC17), crowd murmur (SC10), camera flashes (SC10), a gate clang (SC03).
+- Rain and drone layers can be made in code; licensed music is up to you.

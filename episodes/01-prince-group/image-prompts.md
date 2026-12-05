@@ -95,9 +95,10 @@ Confirm, then wait for my layer requests.
 - **back:** `Huge dark warehouse interior, long vanishing point, haze.`
 - **mid (LAYER ON TRANSPARENT):** `Endless rows of metal racks packed with mining machines in black silhouette, tiny cyan and green status lights, cable bundles hanging, large industrial fans on the right wall.`
 
-### SC15 — The 2020 heist (anonymous hacker room)
+### SC15 — Screens in the dark (the 2020 heist / the Arkham analyst)
 - **back:** `Completely dark room, only the glow of screens on the far wall, cyan haze.`
 - **fig (LAYER ON TRANSPARENT):** `Black silhouette of an anonymous person seen from behind, hooded, sitting before three large monitors. Monitors are plain glowing cyan rectangles, no text.`
+- **fig2 (LAYER ON TRANSPARENT):** `Same room, but a black silhouette of an analyst seen from behind with no hood, short hair, leaning in toward the monitors, one hand on the chin.`
 
 ### SC16 — Government building (sanctions)
 - **back:** `Morning sky gradient, pale.`
@@ -116,6 +117,18 @@ Confirm, then wait for my layer requests.
 - **back:** `Dawn sky with a faint warm band at the horizon, dusty road leading away.`
 - **mid (LAYER ON TRANSPARENT):** `Compound gate wide open in a high wall with razor wire.`
 - **fig (LAYER ON TRANSPARENT):** `Small group of 6–8 black silhouettes walking away down the road carrying bags, some looking back, side view.`
+
+### SC20 — Small-town Kansas bank
+- **back:** `Wide flat prairie horizon at dusk, huge sky gradient from slate blue to a thin warm band, a tall grain elevator silhouette far in the distance. Horizon at 65% height.`
+- **mid (LAYER ON TRANSPARENT):** `Small-town main street in black silhouette: a modest one-storey brick bank building with a flat roof and two front windows, power lines and poles, a pickup truck parked outside. No signs or text.`
+- **window (LAYER ON TRANSPARENT):** `The same bank's front windows only, lit warm orange #FFB060, with a black silhouette of a man in shirt sleeves seated at a desk, looking at a phone that glows cyan.`
+- **board (LAYER ON TRANSPARENT):** `Interior: black silhouettes of 6 people seated around a long boardroom table under a single hanging lamp, one man standing at the head of the table. Side view.`
+
+### SC21 — Outside the compound wall (locals' view)
+- **back:** `Dusk sky, dusty red-earth road running alongside a long high wall, palm trees, haze. Eye level, horizon at 60% height.`
+- **mid (LAYER ON TRANSPARENT):** `A long concrete perimeter wall with razor wire, running from the left edge into the distance, one guard post with a single light.`
+- **fig (LAYER ON TRANSPARENT):** `Small black silhouettes of 3 local residents beside parked motorbikes at the roadside, one pointing toward the wall. Side view, full body.`
+- **chase (LAYER ON TRANSPARENT):** `One small black silhouette running left along the base of a wall, and two guard silhouettes running after them from the right. Side view, full body, small in frame.`
 
 ---
 
