@@ -35,13 +35,16 @@ Character reference sheet, same style, plain grey studio background, each charac
 6. ANALYST: mannequin in a dark knit sweater.
 ```
 
-### C. Magnific tips
-- In Magnific's video generator, upload the ChatGPT image as the **start frame** and paste the motion prompt.
-- **Choosing a model** (credit cost varies by model, so test a few beats first):
-  - **Kling:** usually the most reliable for figures walking and gesturing. Slower, but good default for shots with people.
-  - **Google Veo:** strong for camera moves, light and atmosphere (rain, fog, city lights). Good for establishing shots.
-  - **Seedance / Hailuo:** worth testing as cheaper options for simple shots (static rooms, slow pushes).
-- **First + last frame:** Magnific can fill the motion between two images. That's ideal for "before → after" beats: S17 (lamp on → lamp off), S44 (half-built → finished tower), S74 (city lit → city dark), S83 (gate closed → gate open). Make the second image in ChatGPT by asking for the same scene with that one change.
+### C. Magnific settings: use ONE model for every shot
+- **Model: Kling 3.0** for all 86 beats. It's strong at human movement, and Magnific describes it as keeping characters "locked in", which is what keeps the mannequins consistent from shot to shot.
+- **Lock these settings and never change them mid-episode:**
+  - Mode: **image-to-video**, with the ChatGPT image as the start frame
+  - Aspect ratio **16:9**, resolution **1080p**
+  - The same quality tier for every clip (pick it once, after testing)
+  - The same clip length for every clip (5 s; use a second clip for long beats)
+  - **Native audio off**, or mute it in the edit. You're using your own music and sound effects.
+- **If a shot fails,** simplify the motion prompt and re-roll on Kling 3.0. Don't switch models; a different model changes the look.
+- **Start + end frame:** if Kling 3.0 offers an end-frame upload, use it for the before → after beats: S17 (lamp on → off), S44 (half-built → finished tower), S74 (city lit → dark), S83 (gate closed → open). Make the end image in ChatGPT as "the same scene, with only this one change".
 
 ### D. General tips
 - **One camera move + one simple action per clip.** The more you ask for, the more the figures warp.
