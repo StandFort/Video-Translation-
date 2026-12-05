@@ -1,6 +1,6 @@
 # Episode 01 — ChatGPT image prompts
 
-> **Superseded:** this file is for the old flat-silhouette style. For the 3D mannequin look, use `prompts-higgsfield.md`.
+> **Superseded:** this file is for the old flat-silhouette style. For the 3D mannequin look, use `prompts-magnific.md`.
 
 ## How to use this
 
