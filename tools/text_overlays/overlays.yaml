@@ -1,0 +1,480 @@
+# Text overlays for Episode 01 (Prince Group).
+#
+# Edit a text or a timing here, then re-render just that beat:
+#     python render.py S19          (or several: python render.py S19 S22, or python render.py --all)
+#
+# Every entry has an `id` (file name: <id>.mov and <id>_preview.mp4) and a `template`.
+# Timing values (seconds unless they say frames) can be set on any entry to override `defaults`:
+#     hold: 4.0        seconds the overlay stays fully on after it has animated in
+#     duration: 8.0    total clip length instead (in + hold + out); wins over hold
+#     stagger: 0.5     seconds between items that appear one after another
+#     fade_in / fade_out: frames      drift: pixels
+# Text styling inside a string: {grey:...} {red:...} {white:...} {mono:...} {medium:...} {regular:...}
+# Quote any text that contains a colon, a # or braces.
+
+fps: 24
+output_dir: out                  # relative to this folder; rendered files are not committed
+preview_background: "#1E1E20"    # dark grey behind the _preview.mp4 files
+
+defaults:
+  fade_in: 12            # frames: fade 0 -> 100 % (ease-out)
+  fade_out: 10           # frames: fade out at the end of every clip
+  drift: 12              # pixels the default entrance drifts up
+  min_hold: 2.0          # seconds; hold = max(min_hold, words / words_per_second)
+  words_per_second: 3.0
+  count_duration: 1.75   # big numbers count up over this many seconds (ease-out)
+  type_cps: 22           # quote typewriter, characters per second
+  cursor_linger: 1.0     # the red cursor disappears this long after typing ends
+  list_stagger: 0.5      # lists: seconds between items
+  stamp_stagger: 1.25    # stamps: seconds between FATTEN. and SLAUGHTER.
+  typing: 1.0            # chat: seconds of typing indicator before each incoming message
+  crossfade_hold: 1.0    # arrows: first part holds this long, then cross-fades
+  crossfade_frames: 12
+  rule_frames: 10        # red rules draw left to right over this many frames
+
+overlays:
+
+  # ------------------------------------------------------------------ cold open
+  - id: S01_lubian
+    template: caption
+    kicker: DECEMBER 2020
+    text: LuBian mining pool
+
+  - id: S02_stolen-btc
+    template: big_number
+    value: "≈127,000 BTC"
+    label: "≈ $3.5 billion at the time"
+
+  - id: S03_messages
+    template: big_number
+    value: "1,516"
+    label: messages asking for the bitcoin back
+
+  - id: S04_years
+    template: list
+    layout: row
+    style: mono_list
+    items: ["2021", "2022", "2023", "2024"]
+
+  - id: S06_fifteen-billion
+    template: big_number
+    value: "≈ $15,000,000,000"
+
+  # ------------------------------------------------------------------ warning + title
+  - id: S09_warning
+    template: panel
+    align: center
+    max_width: 1200
+    pad_x: 52
+    pad_y: 40
+    lines:
+      - text: >-
+          This video covers allegations of human trafficking, forced labour and violence.
+          Chen Zhi and the Prince Group deny all wrongdoing, and he hasn't been convicted of any crime.
+          Our research is based on court filings, government statements, reports by Amnesty International
+          and the UN, and investigative journalism. We weren't able to independently verify every detail.
+          Sources are in the description.
+        style: warning
+
+  - id: TITLE_card
+    template: title
+    text: THE $15 BILLION SCAM EMPIRE
+
+  # ------------------------------------------------------------------ chapter 1
+  - id: S10_chapter
+    template: chapter
+    kicker: CHAPTER 1
+    title: WRONG NUMBER
+
+  - id: S10_elkhart
+    template: caption
+    text: ELKHART, KANSAS
+
+  - id: S11_shan-hanes
+    template: name_tag
+    name: Shan Hanes
+    role: CEO, Heartland Tri-State Bank
+
+  - id: S12_pig-butchering
+    template: crossfade
+    parts:
+      - - {text: "杀猪盘", style: chinese}
+        - {text: "sha zhu pan", style: pinyin, gap: 4}
+      - - {text: "PIG BUTCHERING", style: display_120}
+
+  - id: S13_fatten-slaughter
+    template: stamp
+    words:
+      - {text: "FATTEN."}
+      - {text: "SLAUGHTER.", color: red}
+
+  - id: S14_chat-wrong-number
+    template: chat
+    tag: Illustration
+    messages:
+      - {from: in, text: "Hi, is this Sarah?"}
+      - {from: out, text: "Sorry, wrong number"}
+      - {from: in, text: "Oh no, so sorry! I'm Mia 😊"}
+      - {from: in, text: "Good morning ☀️"}
+
+  - id: S15_chat-crypto
+    template: chat
+    messages:
+      - {from: in, text: "I've been doing really well with crypto lately 😊"}
+      - {from: in, text: "I could show you how, if you like?"}
+
+  - id: S16_the-hook
+    template: notification
+    items:
+      - "Withdrawal successful {grey:·} {mono:$100}"
+    underline: true
+    label: THE HOOK
+
+  - id: S17_withdrawal-blocked
+    template: notification
+    stagger: 1.5
+    items:
+      - "Withdrawal pending"
+      - "Tax payment required: {mono:20%}"
+      - "Verification deposit required"
+
+  - id: S18_wire-transfers
+    template: caption
+    kicker: MAY–JULY 2023
+    text: 10 wire transfers
+
+  - id: S19_total
+    template: big_number
+    value: "$47,100,000"
+
+  - id: S21_bank-closed
+    template: caption
+    kicker: "JULY 28, 2023"
+    text: Bank closed
+
+  - id: S22_sentence
+    template: big_number
+    value: "293 months"
+    label: more than 24 years in federal prison
+
+  # "label:" lines that carry a statement are lower-left captions so they're readable.
+  # For the small top-left tag style instead, change `template: caption` to `template: tag`.
+  - id: S23_no-link
+    template: caption
+    text: No known link to the Prince Group
+
+  - id: S24_fbi-losses
+    template: big_number
+    value: "$5.8 billion"
+    label: "crypto investment fraud losses, 2024 (FBI)"
+
+  - id: S24_over-60
+    template: big_number
+    value: "~30%"
+    label: of crypto fraud losses came from people over 60
+
+  # ------------------------------------------------------------------ chapter 2
+  - id: S26_chapter
+    template: chapter
+    kicker: CHAPTER 2
+    title: GOLDEN FORTUNE
+
+  - id: S26_job-ad
+    template: panel
+    tag: Illustration
+    stagger: 0.5
+    lines:
+      - {text: "Customer service", style: panel_heading}
+      - {text: "{grey:·} High salary", gap: 6}
+      - {text: "{grey:·} Free housing"}
+      - {text: "{grey:·} Flights paid"}
+
+  - id: S28_quota
+    template: panel
+    tag: Illustration
+    stagger: 1.0
+    lines:
+      - "{grey:Target:} {mono:20 contacts / day}"
+      - text: "{grey:Debt:} {mono:$3,000} {grey:→} {mono+count:$4,500}"
+        count_from: 3000     # the debt counts up from this
+        count_at: 0.6        # seconds after the line appears
+
+  - id: S29_un-estimate
+    template: big_number
+    value: "~100,000"
+    label: "people in Cambodia may be held and forced to run scams (UN OHCHR, 2023)"
+
+  - id: S30_sihanoukville
+    template: caption
+    kicker: SIHANOUKVILLE
+    text: Cambodia
+
+  - id: S31_golden-fortune
+    template: caption
+    kicker: "2024"
+    text: Golden Fortune compound
+    source: Radio Free Asia
+
+  - id: S32_residents
+    template: big_number
+    value: "14"
+    label: local residents and workers
+
+  - id: S33_bounty
+    template: big_number
+    value: "$50"
+    label: bounty per escaped worker
+    tag: (reported)
+
+  - id: S34_b1
+    template: caption
+    text: B1
+
+  - id: S35_prince-group
+    template: caption
+    text: PRINCE GROUP
+
+  - id: S36_client-request
+    template: quote
+    text: "Built at a client's request."
+    attribution: Prince Group spokesperson, to RFA
+
+  - id: S37_amnesty-figures
+    template: big_number
+    stagger: 1.5           # paced to the narration; the list default is 0.5
+    numbers:
+      - {value: "53", label: "compounds"}
+      - {value: "58", label: "survivors"}
+      - {value: "9", label: "children"}
+    source: Amnesty International, 2025
+
+  - id: S38_slavery
+    template: big_number
+    stagger: 2.5
+    numbers:
+      - {value: "40", label: "tortured or ill-treated"}
+      - {value: "32", label: "cases met the legal definition of slavery", color: red}
+    source: Amnesty International, 2025
+
+  - id: S39_property
+    template: quote
+    text: "I was someone else's property."
+    attribution: Title of Amnesty International's 2025 report
+
+  - id: S40_police
+    template: quote
+    text: "…work for the compound."
+    attribution: Survivor, to Amnesty International
+
+  - id: S41_compounds
+    template: big_number
+    value: "at least 10"
+    label: fortified scam compounds
+    tag: (alleged)
+
+  # ------------------------------------------------------------------ chapter 3
+  - id: S42_chapter
+    template: chapter
+    kicker: CHAPTER 3
+    title: THE PRINCE
+
+  - id: S42_fujian
+    template: caption
+    kicker: "1987"
+    text: Fujian, China
+
+  - id: S43_fuzhou
+    template: caption
+    tag: Illustration
+    text: FUZHOU
+
+  - id: S44_founded
+    template: caption
+    text: Founded the Prince Group at 27
+
+  - id: S46_neak-oknha
+    template: caption
+    kicker: NEAK OKNHA
+    text: Honorary title
+
+  # ------------------------------------------------------------------ chapter 4
+  - id: S49_chapter
+    template: chapter
+    kicker: CHAPTER 4
+    title: FOLLOW THE MONEY
+
+  - id: S49_brooklyn
+    template: caption
+    kicker: "OCT 14, 2025"
+    text: Brooklyn, New York
+
+  - id: S50_indictment
+    template: panel
+    tag: Allegations
+    stagger: 0.5
+    lines:
+      - {text: "United States v. Chen Zhi", style: panel_heading}
+      - {text: "Wire fraud conspiracy {grey:·} Money laundering conspiracy", gap: 4}
+      - {text: "{grey:Maximum:} 40 years", gap: 4}
+
+  - id: S52_construction
+    template: caption
+    kicker: c. 2019
+    text: Golden Fortune construction
+
+  - id: S53_barely-alive
+    template: quote
+    text: "…beaten until they are barely alive."
+    attribution: U.S. authorities, citing local residents
+
+  - id: S54_per-day
+    template: big_number
+    value: "$30,000,000 / day"
+    label: at its peak
+    tag: (alleged)
+
+  - id: S55_bribes
+    template: list
+    layout: column
+    stagger: 2.5           # paced to the narration; the list default is 0.5
+    tag: (alleged)
+    items:
+      - Ledgers of bribes
+      - $3M yacht for a foreign official
+
+  - id: S56_not-to-death
+    template: quote
+    text: "…not 'beaten to death.'"
+    attribution: Instruction attributed to Chen Zhi by U.S. prosecutors
+
+  - id: S59_blockchain
+    template: explainer
+    text: "The blockchain {grey:=} a public ledger"
+
+  - id: S60_newly-mined
+    template: explainer
+    text: "Newly mined bitcoin {grey:=} no history"
+
+  - id: S62_forfeiture
+    template: big_number
+    value: "127,271 BTC"
+    label: "≈ $15 billion · largest forfeiture action in DOJ history"
+
+  # ------------------------------------------------------------------ chapter 5
+  - id: S64_chapter
+    template: chapter
+    kicker: CHAPTER 5
+    title: THE MISSING BITCOIN
+
+  - id: S65_arkham
+    template: caption
+    kicker: AUG 2025
+    text: Arkham Intelligence
+
+  - id: S66_weak-keys
+    template: caption
+    text: Weak key generation?
+    tag: (unconfirmed)
+
+  - id: S70_cverc
+    template: caption
+    kicker: NOV 2025
+    text: CVERC report (China)
+
+  - id: S71_ordinary-hackers
+    template: quote
+    text: "…clearly inconsistent with the nature of ordinary hackers."
+    attribution: CVERC report, 2025
+
+  - id: S72_us-rejects
+    template: caption
+    text: "U.S.: rejects the claim"
+
+  - id: S73_three-theories
+    template: list
+    layout: row
+    style: display
+    items: ["HACK?", "SEIZURE?", "INSIDER?"]
+
+  # ------------------------------------------------------------------ chapter 6
+  - id: S75_chapter
+    template: chapter
+    kicker: CHAPTER 6
+    title: THE FALL
+
+  - id: S75_sanctioned
+    template: big_number
+    value: "146"
+    label: people and entities sanctioned
+
+  - id: S76_citizenship
+    template: caption
+    kicker: DEC 2025
+    text: Cambodian citizenship revoked
+
+  - id: S76_revoked
+    template: stamp
+    words:
+      - {text: "REVOKED", color: red}
+
+  - id: S77_sent-to-china
+    template: caption
+    kicker: JAN 2026
+    text: Sent to China
+
+  - id: S79_arrested
+    template: caption
+    kicker: JULY 2026
+    text: Formally arrested in China
+
+  - id: S80_new-charge
+    template: caption
+    text: "New charge: intentional injury"
+
+  - id: S80_ming-family
+    template: big_number
+    value: "11"
+    label: Ming family members executed (Chinese state media)
+
+  - id: S81_assets
+    template: list
+    layout: column
+    stagger: 4.0           # paced to the narration (one item per sentence); the list default is 0.5
+    items:
+      - "HK$9B frozen {grey:(May)}"
+      - "35 more sanctioned {grey:(June)}"
+      - "~$1B frozen {grey:(Oct)}"
+      - "Prince Bank liquidated"
+
+  - id: S82_not-convicted
+    template: caption
+    text: Not convicted of any crime in any country (as of publication)
+
+  - id: S83_released
+    template: caption
+    kicker: JAN 2026
+    text: Thousands released from 17+ compounds
+
+  - id: S84_not-recognised
+    template: big_number
+    stagger: 2.5
+    numbers:
+      - {value: "73", label: "survivors interviewed"}
+      - {value: "0", label: "recognised as trafficking victims", color: red}
+
+  - id: S85_chat-again
+    template: chat
+    messages:
+      - {from: in, text: "Hi, is this Sarah?", typing: 1.5}
+
+  - id: S86_report-it
+    template: panel
+    align: center
+    lines:
+      - {text: "Think you're being targeted? Stop sending money and report it.", style: panel_heading}
+      - {text: "{grey:U.S.:} {mono:ic3.gov}", style: panel_heading, gap: 14}
+      - {text: "More resources in the description", style: panel_small, gap: 10}
+
+  - id: END_sources
+    template: text
+    text: Sources in the description
