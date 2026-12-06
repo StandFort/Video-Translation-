@@ -40,6 +40,10 @@ overlays:
     kicker: DECEMBER 2020
     text: LuBian mining pool
 
+  - id: S02_date
+    template: caption
+    kicker: 28 December 2020
+
   - id: S02_stolen-btc
     template: big_number
     value: "≈127,000 BTC"
