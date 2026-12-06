@@ -364,7 +364,8 @@ def number_runs(prefix, core, suffix, color):
 # --------------------------------------------------------------------------- templates
 
 def t_caption(ctx):
-    """Lower-left caption: optional mono kicker (date) / Inter Medium line(s) / small source."""
+    """Caption: optional mono kicker (date) / Inter Medium line(s) / small source.
+    `position: lower-left` (default) or `top-right` (right-aligned, for dates and places)."""
     els = []
     corner_tags(ctx, els)
     lines, gaps = [], []
@@ -379,9 +380,16 @@ def t_caption(ctx):
         lines.append(layout_line(markup(ctx["source"], STYLES["caption_source"])[0]))
         gaps.append(6)
     total = stack_boxes(lines, 0, gaps)[1]
-    bases, _ = stack_boxes(lines, SAFE_B - total, gaps)
-    els.append(Element(lines_layer([(ln, SAFE_L, b) for ln, b in zip(lines, bases)]), 0, "fade",
-                       ctx["fade_in"], label="caption"))
+    position = ctx.get("position", "lower-left")
+    if position == "top-right":
+        bases, _ = stack_boxes(lines, SAFE_T, gaps)
+        placed = [(ln, SAFE_R - ln.width, b) for ln, b in zip(lines, bases)]
+    elif position == "lower-left":
+        bases, _ = stack_boxes(lines, SAFE_B - total, gaps)
+        placed = [(ln, SAFE_L, b) for ln, b in zip(lines, bases)]
+    else:
+        raise ValueError(f"{ctx.e['id']}: caption position must be lower-left or top-right, not {position!r}")
+    els.append(Element(lines_layer(placed), 0, "fade", ctx["fade_in"], label="caption"))
     return finish(ctx, els, ctx["fade_in"], ctx.get("kicker"), *as_list(ctx.get("text")), ctx.get("source"))
 
 

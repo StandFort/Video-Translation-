@@ -11,6 +11,8 @@
 #     fade_in / fade_out: frames      drift: pixels
 # Text styling inside a string: {grey:...} {red:...} {white:...} {mono:...} {medium:...} {regular:...}
 # Quote any text that contains a colon, a # or braces.
+# Captions that give a date or a place have `position: top-right`; delete that line to move one
+# back to the lower left, or add it to any other caption.
 
 fps: 24
 output_dir: out                  # relative to this folder; rendered files are not committed
@@ -37,11 +39,13 @@ overlays:
   # ------------------------------------------------------------------ cold open
   - id: S01_lubian
     template: caption
+    position: top-right
     kicker: DECEMBER 2020
     text: LuBian mining pool
 
   - id: S02_date
     template: caption
+    position: top-right
     kicker: 28 December 2020
 
   - id: S02_stolen-btc
@@ -92,6 +96,7 @@ overlays:
 
   - id: S10_elkhart
     template: caption
+    position: top-right
     text: ELKHART, KANSAS
 
   - id: S11_shan-hanes
@@ -144,6 +149,7 @@ overlays:
 
   - id: S18_wire-transfers
     template: caption
+    position: top-right
     kicker: MAY–JULY 2023
     text: 10 wire transfers
 
@@ -153,6 +159,7 @@ overlays:
 
   - id: S21_bank-closed
     template: caption
+    position: top-right
     kicker: "JULY 28, 2023"
     text: Bank closed
 
@@ -210,11 +217,13 @@ overlays:
 
   - id: S30_sihanoukville
     template: caption
+    position: top-right
     kicker: SIHANOUKVILLE
     text: Cambodia
 
   - id: S31_golden-fortune
     template: caption
+    position: top-right
     kicker: "2024"
     text: Golden Fortune compound
     source: Radio Free Asia
@@ -232,6 +241,7 @@ overlays:
 
   - id: S34_b1
     template: caption
+    position: top-right
     text: B1
 
   - id: S35_prince-group
@@ -284,11 +294,13 @@ overlays:
 
   - id: S42_fujian
     template: caption
+    position: top-right
     kicker: "1987"
     text: Fujian, China
 
   - id: S43_fuzhou
     template: caption
+    position: top-right
     tag: Illustration
     text: FUZHOU
 
@@ -309,6 +321,7 @@ overlays:
 
   - id: S49_brooklyn
     template: caption
+    position: top-right
     kicker: "OCT 14, 2025"
     text: Brooklyn, New York
 
@@ -323,6 +336,7 @@ overlays:
 
   - id: S52_construction
     template: caption
+    position: top-right
     kicker: c. 2019
     text: Golden Fortune construction
 
@@ -372,6 +386,7 @@ overlays:
 
   - id: S65_arkham
     template: caption
+    position: top-right
     kicker: AUG 2025
     text: Arkham Intelligence
 
@@ -382,6 +397,7 @@ overlays:
 
   - id: S70_cverc
     template: caption
+    position: top-right
     kicker: NOV 2025
     text: CVERC report (China)
 
@@ -413,6 +429,7 @@ overlays:
 
   - id: S76_citizenship
     template: caption
+    position: top-right
     kicker: DEC 2025
     text: Cambodian citizenship revoked
 
@@ -423,11 +440,13 @@ overlays:
 
   - id: S77_sent-to-china
     template: caption
+    position: top-right
     kicker: JAN 2026
     text: Sent to China
 
   - id: S79_arrested
     template: caption
+    position: top-right
     kicker: JULY 2026
     text: Formally arrested in China
 
@@ -456,6 +475,7 @@ overlays:
 
   - id: S83_released
     template: caption
+    position: top-right
     kicker: JAN 2026
     text: Thousands released from 17+ compounds
 

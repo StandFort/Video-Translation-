@@ -72,7 +72,7 @@ a `#` or braces. Straight quotes and apostrophes are turned into curly ones auto
 |---|---|---|
 | `title` | title card, 150 px, red rule | `text` |
 | `chapter` | rule draws, title fades up, then CHAPTER n | `kicker`, `title` |
-| `caption` | lower-left: mono date line / Inter place line / small source | `kicker`, `text`, `source` |
+| `caption` | mono date line / Inter line / small source; lower left, or top right (right-aligned) with `position: top-right`, which the date and place captions use | `kicker`, `text`, `source`, `position` |
 | `name_tag` | lower-left name + role | `name`, `role` |
 | `tag` | top-left grey label with red dot only | `text` |
 | `big_number` | counts up, label under it; one or several in a row | `value`, `label`, `color: red`, or `numbers: [...]`, `source` |
