@@ -11,12 +11,13 @@ for sec in re.split(r'\n### ', setup_md)[1:]:
     title, body = sec.split('\n', 1)
     code = re.search(r'```\n(.*?)\n```', body, re.S)
     intro = body.split('```')[0].strip() if code else ''
+    outro = body.split('```')[2].strip() if code and body.count('```') >= 2 else ''
     bullets = []
     if not code:
         for ln in body.strip().split('\n'):
             m = re.match(r'(\s*)- (.*)', ln)
             if m: bullets.append([len(m.group(1)) // 2, m.group(2)])
-    setup.append({'title': title.strip(), 'intro': intro, 'code': code.group(1) if code else '', 'bullets': bullets})
+    setup.append({'title': title.strip(), 'intro': intro, 'outro': outro, 'code': code.group(1) if code else '', 'bullets': bullets})
 
 # --- chapters and beats
 chapters = []
@@ -36,7 +37,7 @@ for part in re.split(r'\n## ', '\n' + rest)[1:]:
         if len(parts) == 1: parts = [None, blk]
         for p in parts[1:]:
             cm = re.match(r'(S\d+[a-z]?)\*\* \(~(\d+) s\): \*"(.*?)"\*', p) if p is not blk else None
-            g = re.search(r'- \*\*ChatGPT:\*\* (.*)', p); mg = re.search(r'- \*\*Magnific:\*\* (.*)', p)
+            g = re.search(r'- \*\*Image:\*\* (.*)', p); mg = re.search(r'- \*\*Video:\*\* (.*)', p)
             if not g: continue
             gt = g.group(1).strip()
             reuse = re.match(r'Reuse image from (S\d+[a-z]?)', gt)

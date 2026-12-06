@@ -1,4 +1,4 @@
-I'm making a Fern-style true-crime documentary on YouTube (dark, restrained, investigative). The footage is 3D faceless grey mannequins in moody scenes, made with ChatGPT + Magnific (Kling 3.0). I edit the video myself. **Your job: build every on-screen text animation as transparent overlay clips** that I drop on top of the footage in my editor.
+I'm making a Fern-style true-crime documentary on YouTube (dark, restrained, investigative). The footage is 3D faceless grey mannequins in moody scenes, made in Magnific (Nano Banana images, Kling 3.0 video). I edit the video myself. **Your job: build every on-screen text animation as transparent overlay clips** that I drop on top of the footage in my editor.
 
 Repo: StandFort/Video-Translation- (my project files are on branch `claude/fern-animation-workflow-m3iekc`; the script is `episodes/01-prince-group/script.md` and the shot-by-shot sheet is `episodes/01-prince-group/production-sheet.md`). Work on your own branch. Put code in `tools/text_overlays/`. **Don't commit rendered video files**; send them to me as files instead.
 

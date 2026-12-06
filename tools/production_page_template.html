@@ -74,7 +74,7 @@ footer{color:var(--mute);font-size:14px;padding:40px 0 60px}
   <div class="top">
     <div>
       <h1>Episode 01 <span>production sheet</span></h1>
-      <div class="meta">The Prince Group · __N__ clips, each 5 s or less · ChatGPT image → Magnific (Kling 3.0)</div>
+      <div class="meta">The Prince Group · __N__ clips, each 5 s or less · all in Magnific: image → Kling 3.0 video</div>
     </div>
     <div class="prog"><span id="pc">0 / __N__ done</span><div class="bar"><i id="pb"></i></div></div>
   </div>
@@ -86,7 +86,7 @@ footer{color:var(--mute);font-size:14px;padding:40px 0 60px}
 </div></header>
 
 <main class="wrap">
-  <details class="setup" id="setup"><summary>Set up once: style text, characters, Magnific settings</summary><div class="sbody" id="sbody"></div></details>
+  <details class="setup" id="setup"><summary>Set up once: models, reference images, settings</summary><div class="sbody" id="sbody"></div></details>
   <div id="list"></div>
   <p class="empty" id="empty" hidden>No beats match your search.</p>
   <footer>Narration lines marked ⚠ need checking before you publish (see research.md). Ticks are saved in this browser only.</footer>
@@ -114,8 +114,9 @@ const cpBtn = (text, label) => { copies.push(text); return `<button class="cp" t
 
 document.getElementById('sbody').innerHTML = D.setup.map(s => `<section>
   <div class="ph"><h3>${esc(s.title)}</h3>${s.code ? cpBtn(s.code, s.title) : ''}</div>
-  ${s.intro ? `<p>${md(s.intro)}</p>` : ''}
+  ${s.intro ? `<p>${md(s.intro).replace(/\n/g, '<br>')}</p>` : ''}
   ${s.code ? `<pre>${esc(s.code)}</pre>` : bullets(s.bullets)}
+  ${s.outro ? `<p>${md(s.outro)}</p>` : ''}
 </section>`).join('');
 
 document.getElementById('chaps').innerHTML = D.chapters.map(c => `<a href="#${slug(c.name)}">${esc(c.short)}</a>`).join('');
@@ -123,8 +124,8 @@ document.getElementById('chaps').innerHTML = D.chapters.map(c => `<a href="#${sl
 const clipHtml = (c, multi) => `<div class="clip" data-id="${esc(c.id)}">
     ${multi ? `<div class="ch2"><label class="chk"><input type="checkbox" data-d="${esc(c.id)}"${done.has(c.id) ? ' checked' : ''}> <b>${esc(c.id)}</b></label><span class="sec">~${esc(c.sec)} s of narration</span></div><p class="chunk">“${md(c.text)}”</p>` : ''}
     <div class="pair">
-      <div class="p"><div class="ph"><span class="tag">ChatGPT · image</span>${c.reuse ? '' : cpBtn(c.gpt, c.id + ' ChatGPT prompt')}</div>${c.reuse ? `<p class="txt reuse">Reuse the image from <b>${esc(c.reuse)}</b>. No new image needed.</p>` : `<p class="txt">${esc(c.gpt)}</p>`}</div>
-      <div class="p"><div class="ph"><span class="tag">Magnific · motion</span>${cpBtn(c.mag, c.id + ' Magnific prompt')}</div><p class="txt">${esc(c.mag)}</p></div>
+      <div class="p"><div class="ph"><span class="tag">Image · Magnific</span>${c.reuse ? '' : cpBtn(c.gpt, c.id + ' image prompt')}</div>${c.reuse ? `<p class="txt reuse">Reuse the image from <b>${esc(c.reuse)}</b>. No new image needed.</p>` : `<p class="txt">${esc(c.gpt)}</p>`}</div>
+      <div class="p"><div class="ph"><span class="tag">Video · Kling 3.0</span>${cpBtn(c.mag, c.id + ' video prompt')}</div><p class="txt">${esc(c.mag)}</p></div>
     </div></div>`;
 const beatHtml = b => {
   const n = b.clips.length, multi = n > 1;
