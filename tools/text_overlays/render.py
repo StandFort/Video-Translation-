@@ -6,9 +6,12 @@
     python render.py --list           list overlay ids and durations
     python render.py --sheet          only rebuild the contact sheet and run the layout checks
     python render.py --alpha-test S19_total   overlay a rendered .mov on a bright image and check alpha
+    python render.py --black-mp4 --all        only remake the _black.mp4 files from the existing .mov files
 
-Each overlay gives out/<id>.mov (ProRes 4444 with alpha, 1920x1080, 24 fps) and
-out/<id>_preview.mp4 (the same over dark grey). Every run also rebuilds out/contact_sheet.png.
+Each overlay gives out/<id>.mov (ProRes 4444 with alpha, 1920x1080, 24 fps),
+out/<id>_preview.mp4 (the same over dark grey) and out/<id>_black.mp4 (over pure black, for
+CapCut: put it above the footage and set its blend mode to Screen). Every run also rebuilds
+out/contact_sheet.png.
 """
 from __future__ import annotations
 
@@ -19,7 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -95,6 +98,18 @@ def encoders(mov: Path, mp4: Path | None, fps: int, log):
     return procs
 
 
+def black_mp4(mov: Path, mp4: Path, fps: int):
+    """The finished .mov over pure black as an H.264 MP4, for editors that ignore alpha (CapCut).
+    Above the footage with blend mode Screen, black adds nothing and the text shows."""
+    cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+           "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={fps}", "-i", str(mov),
+           "-filter_complex", "[1:v]format=yuva444p10le[o];[0:v][o]overlay=format=yuv444:shortest=1,format=yuv420p",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "16", *COLOR_TAGS,
+           "-movflags", "+faststart", "-r", str(fps), str(mp4)]
+    subprocess.run(cmd, check=True)
+    return mp4
+
+
 def to_rgba64(frame):
     a = frame[..., 3:4]
     rgb = np.zeros((H, W, 3), np.float32)
@@ -136,6 +151,8 @@ def render_entry(entry, out_dir: str, preview: bool, bg):
         if any(codes):
             log.seek(0)
             raise RuntimeError(f"ffmpeg failed for {ov.id}: {log.read().decode(errors='replace')}")
+    if preview:
+        black_mp4(mov, out / f"{ov.id}_black.mp4", ov.fps)
     return ov.id, ov.duration / ov.fps, time.time() - t0
 
 
@@ -244,7 +261,9 @@ def main():
     ap.add_argument("--all", action="store_true", help="render every overlay")
     ap.add_argument("--list", action="store_true", help="list overlays and durations")
     ap.add_argument("--sheet", action="store_true", help="only rebuild the contact sheet + checks")
-    ap.add_argument("--no-preview", action="store_true", help="skip the _preview.mp4 files")
+    ap.add_argument("--no-preview", action="store_true", help="skip the _preview.mp4 and _black.mp4 files")
+    ap.add_argument("--black-mp4", action="store_true",
+                    help="only remake <id>_black.mp4 from the existing .mov files (no re-render)")
     ap.add_argument("--alpha-test", metavar="ID", help="check the alpha of a rendered overlay")
     ap.add_argument("--jobs", type=int, default=max(1, min(3, (os.cpu_count() or 2) // 2)))
     ap.add_argument("--spec", default=str(HERE / "overlays.yaml"))
@@ -277,6 +296,22 @@ def main():
         print("ALPHA OK: background is fully transparent" if ok else "ALPHA PROBLEM: background is not clean")
         print("wrote", png)
         return 0 if ok else 1
+
+    if args.black_mp4:
+        todo = entries if args.all else select(entries, args.targets) if args.targets else None
+        if not todo:
+            raise SystemExit("--black-mp4 needs --all or overlay ids / beats")
+        missing = [e["id"] for e in todo if not (out_dir / f"{e['id']}.mov").exists()]
+        if missing:
+            raise SystemExit(f"render these first, their .mov is missing: {', '.join(missing)}")
+        t0 = time.time()
+        with ThreadPoolExecutor(max(1, args.jobs * 2)) as pool:
+            futs = {pool.submit(black_mp4, out_dir / f"{e['id']}.mov", out_dir / f"{e['id']}_black.mp4",
+                                e["fps"]): e["id"] for e in todo}
+            for fu in as_completed(futs):
+                print(f"  {fu.result().name}")
+        print(f"{len(todo)} black MP4(s) in {time.time() - t0:.0f} s")
+        return 0
 
     todo = []
     if not args.sheet:

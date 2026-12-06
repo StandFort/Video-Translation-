@@ -5,6 +5,10 @@ the footage in the editor.
 
 - `S##_<name>.mov`: ProRes 4444 with alpha (`yuva444p10le`), 1920×1080, 24 fps, BT.709
 - `S##_<name>_preview.mp4`: the same clip over dark grey, for a quick check
+- `S##_<name>_black.mp4`: the same clip over pure black, for CapCut or any editor that ignores
+  alpha. Put it on a track above the footage and set its blend mode to Screen (CapCut desktop:
+  Video → Basic → Blend → Mode: Screen): the black disappears. Clips with a dark panel (warning,
+  chat, notifications, panels) lose the panel in Screen mode, so they read best over dark shots.
 - `contact_sheet.png`: every overlay at its fully-on frame, with the title-safe area dashed
 
 Rendered files go to `out/` (git-ignored). Don't commit them.
@@ -27,6 +31,7 @@ python render.py --all               # everything (about 10 minutes)
 python render.py --list              # ids and durations
 python render.py --sheet             # contact sheet + layout check only (seconds)
 python render.py --alpha-test S19_total   # overlays the .mov on bright yellow and checks the alpha
+python render.py --black-mp4 --all   # only remake the _black.mp4 files from the existing .mov files
 ```
 
 Every run rebuilds `out/contact_sheet.png` and prints a layout check: text outside the
