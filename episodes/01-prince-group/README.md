@@ -8,8 +8,7 @@ Target length: 15–16 min. Status: **script draft ready for review.**
 | `script.md` | Narration script with beat markers `[S##]` |
 | `production-sheet.md` | **Use this.** Narration split into clips of 5 s or less, each with an image prompt + video prompt, all made in Magnific (Nano Banana + Kling 3.0). Also as a page: `production-sheet.html` |
 | `shotlist.md` | Visual plan for every beat: scene, camera move, on-screen text |
-| `image-prompts.md` | (old silhouette style, superseded) | ChatGPT style block + layer prompts for 21 scene sets, thumbnail, titles |
-| `art/` | (create) drop the ChatGPT layer images here as `SC##_layer.png` |
+| `image-prompts.md` | Old flat-silhouette prompts (superseded); still has thumbnail and title ideas |
 
 ## Workflow
 1. Review the script and the ⚠ items in `research.md`; update anything after Oct 2026.
