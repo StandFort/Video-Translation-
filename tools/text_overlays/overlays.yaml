@@ -40,8 +40,10 @@ overlays:
   - id: S01_lubian
     template: caption
     position: top-right
-    kicker: DECEMBER 2020
     text: LuBian mining pool
+    typewriter: true   # types in with the red cursor instead of fading in
+    fade_out: 0        # no fade out: stays fully on to the last frame
+    hold: 4            # seconds on screen after typing; trim the clip in CapCut to end it sooner
 
   - id: S02_date
     template: caption

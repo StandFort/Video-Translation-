@@ -363,9 +363,44 @@ def number_runs(prefix, core, suffix, color):
 
 # --------------------------------------------------------------------------- templates
 
+def typewriter_element(ctx, placed, label):
+    """Types the placed (Line, x, baseline) lines out in order at type_cps with a red cursor that
+    blinks and disappears cursor_linger seconds after the last character. Returns (element, frames)."""
+    counts = [len(ln.text) for ln, _, _ in placed]
+    total = sum(counts)
+    cps = float(ctx["type_cps"])
+    type_frames = int(math.ceil(total / cps * ctx.fps))
+    linger = ctx.fr(ctx["cursor_linger"])
+    blink = max(1, ctx.fr(1 / 3))
+    cache = {}
+
+    def content(f):
+        n = min(total, int(f * cps / ctx.fps) + 1)
+        e = f - type_frames
+        cursor = e < 0 or (e < linger and (e // blink) % 2 == 0)
+        key = (n, cursor)
+        if key not in cache:
+            def draw(c):
+                left, end = n, None
+                for (ln, x, b), cnt in zip(placed, counts):
+                    if left <= 0:
+                        break
+                    k = min(left, cnt)
+                    c.text(ln, x, b, upto=k)
+                    end = (x + ln.caret(k), b, ln.cap)
+                    left -= cnt
+                if cursor and end:
+                    cx, cy, cap = end
+                    c.rrect(cx + 4, cy - cap * 1.15, cx + 7, cy + cap * 0.2, 0, RED)
+            cache[key] = layer_of(draw)
+        return key, cache[key]
+    return Element(content, 0, "none", label=label), type_frames
+
+
 def t_caption(ctx):
     """Caption: optional mono kicker (date) / Inter Medium line(s) / small source.
-    `position: lower-left` (default) or `top-right` (right-aligned, for dates and places)."""
+    `position: lower-left` (default) or `top-right` (right-aligned, for dates and places).
+    `typewriter: true` types it in (type_cps, red cursor) instead of fading in."""
     els = []
     corner_tags(ctx, els)
     lines, gaps = [], []
@@ -389,8 +424,12 @@ def t_caption(ctx):
         placed = [(ln, SAFE_L, b) for ln, b in zip(lines, bases)]
     else:
         raise ValueError(f"{ctx.e['id']}: caption position must be lower-left or top-right, not {position!r}")
-    els.append(Element(lines_layer(placed), 0, "fade", ctx["fade_in"], label="caption"))
-    return finish(ctx, els, ctx["fade_in"], ctx.get("kicker"), *as_list(ctx.get("text")), ctx.get("source"))
+    if ctx.get("typewriter"):
+        el, in_frames = typewriter_element(ctx, placed, "caption")
+    else:
+        el, in_frames = Element(lines_layer(placed), 0, "fade", ctx["fade_in"], label="caption"), ctx["fade_in"]
+    els.append(el)
+    return finish(ctx, els, in_frames, ctx.get("kicker"), *as_list(ctx.get("text")), ctx.get("source"))
 
 
 def t_tag(ctx):
