@@ -10,6 +10,8 @@ import re
 
 import numpy as np
 
+import sfx
+
 from textengine import (H, W, Canvas, Layer, Style, composite, get_font, hex_rgb, layout_line,
                         wrap)
 
@@ -154,11 +156,12 @@ class Element:
 
     motion: 'fade' (opacity only), 'fade_up' (opacity + drift up), 'stamp', 'none' (on at start).
     content: a fixed Layer, or a function frame -> (key, Layer) for animated content.
-    end: frame where the element fades out early (crossfades, typing indicator)."""
+    end: frame where the element fades out early (crossfades, typing indicator).
+    sfx: its own sound events [(frame, kind, variation)]; None = the sound for its label (sfx.py)."""
 
     def __init__(self, content, start=0, motion="fade_up", fade_in=12, drift=12, end=None,
-                 end_fade=10, label=""):
-        self.content = content
+                 end_fade=10, label="", sfx=None):
+        self.content, self.sfx = content, sfx
         self.start, self.motion, self.fade_in, self.drift = int(start), motion, max(1, int(fade_in)), drift
         self.end, self.end_fade, self.label = (None if end is None else int(end)), max(1, int(end_fade)), label
 
@@ -394,7 +397,8 @@ def typewriter_element(ctx, placed, label):
                     c.rrect(cx + 4, cy - cap * 1.15, cx + 7, cy + cap * 0.2, 0, RED)
             cache[key] = layer_of(draw)
         return key, cache[key]
-    return Element(content, 0, "none", label=label), type_frames
+    keys = sfx.typing_events([ln.text for ln, _, _ in placed], 0, cps, ctx.fps)
+    return Element(content, 0, "none", label=label, sfx=keys), type_frames
 
 
 def t_caption(ctx):
@@ -537,7 +541,8 @@ def t_big_number(ctx):
                     line = layout_line(number_runs(p["prefix"], s, p["suffix"], color))
                     cache[s] = lines_layer([(line, right - line.width, base)])
                 return s, cache[s]
-            els.append(Element(content, start, "fade_up", fi, ctx["drift"], label="number"))
+            els.append(Element(content, start, "fade_up", fi, ctx["drift"], label="number",
+                               sfx=[(start, "tick", i)] + sfx.count_events(start, count_f)))
         if labels[i]:
             bases, _ = stack_boxes(labels[i], base + gap_label)
             els.append(Element(lines_layer([(ln, centers[i] - ln.width / 2, b) for ln, b in zip(labels[i], bases)]),
@@ -605,7 +610,8 @@ def t_quote(ctx):
                     c.rrect(cx + 4, cy - cap - 6, cx + 7, cy + 8, 0, RED)
             cache[key] = layer_of(draw)
         return key, cache[key]
-    els.append(Element(content, 0, "none", label="quote"))
+    els.append(Element(content, 0, "none", label="quote",
+                       sfx=sfx.typing_events([ln.text for ln in lines], 0, cps, ctx.fps)))
     in_frames = type_frames
     if att:
         abases, _ = stack_boxes(att, top + qh + gap_att)
@@ -716,7 +722,7 @@ def t_crossfade(ctx):
         start = t
         end = None if last else start + (fi if i == 0 else xf) + hold_first
         els.append(Element(lines_layer(placed), start, motion, fi if i == 0 else xf, ctx["drift"], end=end,
-                           end_fade=xf, label=f"part{i + 1}"))
+                           end_fade=xf, label=f"part{i + 1}", sfx=None if i == 0 else [(start, "swipe", i)]))
         if not last:
             t = end
     in_frames = t + xf
@@ -779,7 +785,8 @@ def t_chat(ctx):
         t += typing_f
         lay = _bubble_layer(mm["lines"], mm["x"], mm["y"], mm["w"], mm["h"],
                             BUBBLE_IN if mm["incoming"] else BUBBLE_OUT, pad_x, pad_y)
-        els.append(Element(lay, t, "fade_up", fi, ctx["drift"], label="bubble"))
+        els.append(Element(lay, t, "fade_up", fi, ctx["drift"], label="bubble",
+                           sfx=[(t, "pop_in" if mm["incoming"] else "pop_out", i)]))
     in_frames = t + fi
     return finish(ctx, els, in_frames, msgs[-1]["m"]["text"])
 
@@ -835,7 +842,8 @@ def t_notification(ctx):
         def draw(c, ln=ln, y0=y0):
             c.rrect(x0, y0, x0 + w, y0 + h, RADIUS, BLACK, PANEL_ALPHA)
             c.text(ln, x0 + pad_x, y0 + pad_y + ln.baseline_in_box())
-        els.append(Element(layer_of(draw, shadow=False), t, "fade_up", fi, ctx["drift"], label="panel"))
+        els.append(Element(layer_of(draw, shadow=False), t, "fade_up", fi, ctx["drift"], label="panel",
+                           sfx=[(t, "notify", i)]))
     in_frames = t + fi
     y = top + len(items) * h + (len(items) - 1) * gap
     if under:
@@ -907,7 +915,8 @@ def t_panel(ctx):
                     line = layout_line(rr)
                     cache[s] = lines_layer([(line, x, b)], shadow=False)
                 return s, cache[s]
-            els.append(Element(content, start, motion, fi, ctx["drift"], label="count"))
+            els.append(Element(content, start, motion, fi, ctx["drift"], label="count",
+                               sfx=[(start, "tick", i)] + sfx.count_events(cs, count_f)))
             in_frames = max(in_frames, cs + count_f)
         else:
             els.append(Element(lines_layer([(ln, x, b)], shadow=False), start, motion, fi, ctx["drift"],

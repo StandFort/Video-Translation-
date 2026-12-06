@@ -11,6 +11,9 @@
 #     fade_in / fade_out: frames      drift: pixels
 # Text styling inside a string: {grey:...} {red:...} {white:...} {mono:...} {medium:...} {regular:...}
 # Quote any text that contains a colon, a # or braces.
+# Sound effects (sfx.py) are mixed into every clip as it appears. Per entry or in defaults:
+#     sfx: false          silent clip          sfx_volume_db: -3   quieter (dB)
+#     sfx_key_db: -4      one kind only (tick, key, space, count, lock, stamp, hit, swipe, pop_in, pop_out, notify)
 # Captions that give a date or a place have `position: top-right`; delete that line to move one
 # back to the lower left, or add it to any other caption.
 

@@ -9,7 +9,20 @@ the footage in the editor.
   alpha. Put it on a track above the footage and set its blend mode to Screen (CapCut desktop:
   Video → Basic → Blend → Mode: Screen): the black disappears. Clips with a dark panel (warning,
   chat, notifications, panels) lose the panel in Screen mode, so they read best over dark shots.
+- `S##_<name>_sfx.wav`: the clip's sound effects on their own (they're also inside the .mov and MP4s)
 - `contact_sheet.png`: every overlay at its fully-on frame, with the title-safe area dashed
+
+## Sound effects
+
+Every clip carries its own sound effects, timed to the frame each element appears. They are
+synthesised in `sfx.py` (no samples, nothing to license): a soft tick for captions, labels and
+list items, keyboard clicks for typed text, fast ticks and a lock while numbers count up, a thud
+for stamps, a low hit for the title and chapter cards, a quiet whoosh for red rules and
+cross-fades, soft pops for chat bubbles and two soft tones for notifications.
+
+In `overlays.yaml` (on one entry, or in `defaults:` for all): `sfx: false` for a silent clip,
+`sfx_volume_db: -3` to make it quieter, or `sfx_<kind>_db` for one kind (for example
+`sfx_key_db: -4`). In CapCut you can also lower or mute a clip's audio.
 
 Rendered files go to `out/` (git-ignored). Don't commit them.
 

@@ -32,6 +32,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import sfx  # noqa: E402
 import templates  # noqa: E402
 from textengine import FONT_DIR, H, W, hex_rgb  # noqa: E402
 
@@ -81,18 +82,23 @@ def select(entries, targets):
 COLOR_TAGS = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]
 
 
-def encoders(mov: Path, mp4: Path | None, fps: int, log):
+AAC = ["-c:a", "aac", "-b:a", "192k"]
+
+
+def encoders(mov: Path, mp4: Path | None, fps: int, log, wav: Path):
+    """ffmpeg processes fed with frames on stdin; the sound effects come from `wav`."""
+    audio_in = ["-i", str(wav), "-map", "0:v", "-map", "1:a"]
     mov_cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
-               "-f", "rawvideo", "-pix_fmt", "rgba64le", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+               "-f", "rawvideo", "-pix_fmt", "rgba64le", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", *audio_in,
                "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int",
                "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-alpha_bits", "16",
-               "-vendor", "apl0", *COLOR_TAGS, "-r", str(fps), str(mov)]
+               "-vendor", "apl0", *COLOR_TAGS, "-c:a", "pcm_s16le", "-r", str(fps), str(mov)]
     procs = [subprocess.Popen(mov_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log)]
     if mp4 is not None:
         mp4_cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
-                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                   "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", *audio_in,
                    "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p",
-                   "-c:v", "libx264", "-preset", "medium", "-crf", "17", *COLOR_TAGS,
+                   "-c:v", "libx264", "-preset", "medium", "-crf", "17", *COLOR_TAGS, *AAC,
                    "-movflags", "+faststart", "-r", str(fps), str(mp4)]
         procs.append(subprocess.Popen(mp4_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log))
     return procs
@@ -103,8 +109,8 @@ def black_mp4(mov: Path, mp4: Path, fps: int):
     Above the footage with blend mode Screen, black adds nothing and the text shows."""
     cmd = [FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
            "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r={fps}", "-i", str(mov),
-           "-filter_complex", "[1:v]format=yuva444p10le[o];[0:v][o]overlay=format=yuv444:shortest=1,format=yuv420p",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "16", *COLOR_TAGS,
+           "-filter_complex", "[1:v]format=yuva444p10le[o];[0:v][o]overlay=format=yuv444:shortest=1,format=yuv420p[v]",
+           "-map", "[v]", "-map", "1:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "16", *COLOR_TAGS, *AAC,
            "-movflags", "+faststart", "-r", str(fps), str(mp4)]
     subprocess.run(cmd, check=True)
     return mp4
@@ -130,8 +136,10 @@ def render_entry(entry, out_dir: str, preview: bool, bg):
     ov = templates.build(entry)
     out = Path(out_dir)
     mov, mp4 = out / f"{ov.id}.mov", (out / f"{ov.id}_preview.mp4") if preview else None
+    wav = out / f"{ov.id}_sfx.wav"
+    sfx.write_wav(wav, sfx.soundtrack(ov, entry))
     with tempfile.TemporaryFile() as log:
-        procs = encoders(mov, mp4, ov.fps, log)
+        procs = encoders(mov, mp4, ov.fps, log, wav)
         last, b16, b8 = None, None, None
         try:
             for f in range(ov.duration):
