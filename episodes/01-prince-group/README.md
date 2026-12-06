@@ -6,7 +6,7 @@ Target length: 15–16 min. Status: **script draft ready for review.**
 |---|---|
 | `research.md` | Fact sheet with sources, legal wording rules, ⚠ items to verify |
 | `script.md` | Narration script with beat markers `[S##]` |
-| `production-sheet.md` | **Use this.** Narration split into clips of 7 s or less, each with a ChatGPT image prompt + Magnific motion prompt (3D mannequin style). Also as a page: `production-sheet.html` |
+| `production-sheet.md` | **Use this.** Narration split into clips of 5 s or less, each with a ChatGPT image prompt + Magnific motion prompt (3D mannequin style). Also as a page: `production-sheet.html` |
 | `shotlist.md` | Visual plan for every beat: scene, camera move, on-screen text |
 | `image-prompts.md` | (old silhouette style, superseded) | ChatGPT style block + layer prompts for 21 scene sets, thumbnail, titles |
 | `art/` | (create) drop the ChatGPT layer images here as `SC##_layer.png` |
