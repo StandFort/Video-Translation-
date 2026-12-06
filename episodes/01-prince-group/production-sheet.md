@@ -50,7 +50,7 @@ Character reference sheet, same style, plain grey studio background, each charac
 - **One camera move + one simple action per clip.** The more you ask for, the more the figures warp.
 - Clips are short (about 5 s) and most beats run about 10 s of narration. For long beats, either generate a longer clip, or make a **second clip from the same image with a different camera move** and cut between them.
 - If faces start appearing on the mannequins, add: *"figures remain faceless mannequins"*.
-- **Don't ask Magnific for text.** Every "Edit text" line below gets added in editing (I can do that part).
+- **Don't ask Magnific for text.** Every "Edit text" line below gets added in your video editor.
 - Violence is only ever implied: chases, doors, shadows, sound. Never ask for physical contact.
 
 ---

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 01 Production Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working call sheet for a night shoot: terse, practical, quiet.
+   IDEA: a film production call sheet / clapperboard slate, one slate per beat.
+   PICTURE: the sheet itself: big hanging beat numbers, prompts ready to copy.
+   COLOUR and TYPE: charcoal night set in both themes, concrete grey panels, one red tally-light accent; Barlow Condensed slate numerals + Barlow.
+   LAYOUT: compact header with progress and search, chapter links, then the beat slates in one column. */
+:root{color-scheme:dark;--bg:#121314;--panel:#1b1d20;--panel2:#202327;--line:#30343a;--ink:#ecebe6;--mute:#a4a39e;--red:#e0303a;--ok:#9ccf8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.sid{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:14px 0 10px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+h1 span{color:var(--mute);font-weight:500}
+.meta{color:var(--mute);font-size:14px;margin-top:2px}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);white-space:nowrap}
+.bar{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:10px}
+input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:44px;cursor:pointer}
+.chaps{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.chaps a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.chaps a:hover,.chaps a:focus-visible{border-color:var(--red)}
+details.setup{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+details.setup>summary{cursor:pointer;padding:16px 18px;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+details.setup>summary::after{content:"Show";color:var(--mute);font-weight:500}
+details.setup[open]>summary::after{content:"Hide"}
+.sbody{padding:0 18px 18px;display:grid;gap:18px}
+.sbody h3{margin:6px 0 6px;font-size:17px}
+.sbody p{margin:0 0 8px;color:var(--mute)}
+ul{margin:0;padding-left:20px}ul ul{margin-top:4px}li{margin:3px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--panel2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;margin:0;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.05;margin:40px 0 14px;font-weight:700;display:flex;align-items:baseline;gap:12px}
+h2 small{font:500 14px Barlow,sans-serif;color:var(--mute)}
+.beat{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.beat.done .sid{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red)}
+.side{display:flex;flex-direction:column;gap:8px}
+.sid{font-size:44px;line-height:.9;font-weight:700}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);cursor:pointer;min-height:32px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.narr{margin:0 0 12px;font-size:17px;font-style:italic;color:var(--ink);border-left:3px solid var(--red);padding-left:12px}
+.note{color:var(--mute);margin:4px 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:600;color:var(--mute)}
+.p .txt{margin:0;font-size:15px;line-height:1.5}
+button.cp{font:600 14px Barlow,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+button.cp:hover{border-color:var(--mute)}button.cp.ok{border-color:var(--ok);color:var(--ok)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.edit{margin-top:10px;font-size:14px;color:var(--mute)}.edit b{color:var(--ink);font-weight:600}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+footer{color:var(--mute);font-size:14px;padding:40px 0 60px}
+[hidden]{display:none!important}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.beat{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;align-items:center;justify-content:space-between}.sid{font-size:36px}.prog .bar{width:80px}header{position:static}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Episode 01 <span>production sheet</span></h1>
+      <div class="meta">The Prince Group · __N__ shots · ChatGPT image → Magnific (Kling 3.0)</div>
+    </div>
+    <div class="prog"><span id="pc">0 / __N__ done</span><div class="bar"><i id="pb"></i></div></div>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search: S33, vault, tycoon…" aria-label="Search beats">
+    <label class="tog"><input type="checkbox" id="hd"> Hide done</label>
+  </div>
+  <nav class="chaps" id="chaps" aria-label="Chapters"></nav>
+</div></header>
+
+<main class="wrap">
+  <details class="setup" id="setup"><summary>Set up once: style text, characters, Magnific settings</summary><div class="sbody" id="sbody"></div></details>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No beats match your search.</p>
+  <footer>Narration lines marked ⚠ need checking before you publish (see research.md). Ticks are saved in this browser only.</footer>
+</main>
+
+<script>
+{
+const D = /*DATA*/null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const KEY = 'ep01-done';
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+
+const bullets = list => {
+  let h = '<ul>', lvl = 0;
+  list.forEach(([l, t]) => { while (lvl < l) { h += '<ul>'; lvl++; } while (lvl > l) { h += '</ul>'; lvl--; } h += '<li>' + md(t) + '</li>'; });
+  while (lvl-- > 0) h += '</ul>';
+  return h + '</ul>';
+};
+const copies = [];
+const cpBtn = (text, label) => { copies.push(text); return `<button class="cp" type="button" data-c="${copies.length - 1}" aria-label="Copy ${esc(label)}">Copy</button>`; };
+
+document.getElementById('sbody').innerHTML = D.setup.map(s => `<section>
+  <div class="ph"><h3>${esc(s.title)}</h3>${s.code ? cpBtn(s.code, s.title) : ''}</div>
+  ${s.intro ? `<p>${md(s.intro)}</p>` : ''}
+  ${s.code ? `<pre>${esc(s.code)}</pre>` : bullets(s.bullets)}
+</section>`).join('');
+
+document.getElementById('chaps').innerHTML = D.chapters.map(c => `<a href="#${slug(c.name)}">${esc(c.short)}</a>`).join('');
+
+const beatHtml = b => {
+  const has = !!b.gpt;
+  return `<article class="beat${done.has(b.id) ? ' done' : ''}" data-id="${esc(b.id)}" data-t="${esc((b.id + ' ' + b.narr + ' ' + b.gpt + ' ' + b.mag + ' ' + b.edit + ' ' + b.note).toLowerCase())}">
+  <div class="side"><div class="sid">${esc(b.id)}</div>${has ? `<label class="chk"><input type="checkbox" data-d="${esc(b.id)}"${done.has(b.id) ? ' checked' : ''}> Done</label>` : ''}</div>
+  <div>
+    ${b.narr ? `<p class="narr">${md(b.narr)}</p>` : ''}
+    ${has ? `<div class="pair">
+      <div class="p"><div class="ph"><span class="tag">ChatGPT · image</span>${cpBtn(b.gpt, b.id + ' ChatGPT prompt')}</div><p class="txt">${esc(b.gpt)}</p></div>
+      <div class="p"><div class="ph"><span class="tag">Magnific · motion</span>${cpBtn(b.mag, b.id + ' Magnific prompt')}</div><p class="txt">${esc(b.mag)}</p></div>
+    </div>` : `<p class="note">${md(b.note || '')}</p>`}
+    ${b.edit ? `<div class="edit"><b>On screen (add in edit):</b> ${md(b.edit)}</div>` : ''}
+  </div></article>`;
+};
+document.getElementById('list').innerHTML = D.chapters.map(c =>
+  `<section class="ch"><h2 id="${slug(c.name)}">${esc(c.name)} <small>${c.beats.filter(b => b.gpt).length} shots</small></h2>${c.beats.map(beatHtml).join('')}</section>`).join('');
+
+const total = D.chapters.reduce((n, c) => n + c.beats.filter(b => b.gpt).length, 0);
+const prog = () => {
+  const n = [...done].length;
+  document.getElementById('pc').textContent = `${n} / ${total} done`;
+  document.getElementById('pb').style.width = (100 * n / total) + '%';
+};
+const q = document.getElementById('q'), hd = document.getElementById('hd');
+try { hd.checked = localStorage.getItem('ep01-hide') === '1'; } catch (e) {}
+const filter = () => {
+  const t = q.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.beat').forEach(a => {
+    const ok = (!t || a.dataset.t.includes(t)) && !(hd.checked && done.has(a.dataset.id));
+    a.hidden = !ok; if (ok) shown++;
+  });
+  document.querySelectorAll('.ch').forEach(s => { s.hidden = !s.querySelector('.beat:not([hidden])'); });
+  document.getElementById('empty').hidden = shown > 0;
+};
+q.addEventListener('input', filter);
+hd.addEventListener('change', () => { try { localStorage.setItem('ep01-hide', hd.checked ? '1' : '0'); } catch (e) {} filter(); });
+
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.d; if (!id) return;
+  e.target.checked ? done.add(id) : done.delete(id);
+  e.target.closest('.beat').classList.toggle('done', e.target.checked);
+  save(); prog(); if (hd.checked) filter();
+});
+const fallbackCopy = text => {
+  const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button.cp'); if (!b) return;
+  const text = copies[+b.dataset.c];
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (err) { ok = fallbackCopy(text); }
+  b.textContent = ok ? 'Copied' : 'Select text';
+  b.classList.toggle('ok', ok);
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1600);
+});
+prog(); filter();
+}
+</script>
+</body>
+</html>
