@@ -14,4 +14,4 @@ Target length: 15–16 min. Status: **script draft ready for review.**
 1. Review the script and the ⚠ items in `research.md`; update anything after Oct 2026.
 2. For each clip, make the image and the video in Magnific using `production-sheet.md`. Save each clip by its clip id (`S01a.mp4`, `S01b.mp4`, …).
 3. Record the voiceover (or generate it with a voice tool) from `script.md`.
-4. Claude assembles the clips with the voiceover, on-screen text, subtitles and sound into a draft.
+4. Assemble the clips in your editor with the voiceover, text overlays, music and sound effects (see `audio-cue-sheet.md` and `docs/text-overlay-prompt.md`).
